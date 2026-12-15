@@ -1,0 +1,517 @@
+// Android Jetpack Compose Foundation & Core UI Target Port Manifest
+// Pure `androidx.compose.foundation` & `androidx.compose.ui` composables only.
+// For Material 3 components, attach `material3.pack.yuai` (`pack material3 for android`).
+
+port android {
+  form: mobile
+  capabilities: [touch, safe_area, rich_layout, material_you, haptics, ime]
+  protocols: [a11y, focus]
+
+  global property testTag: String = null
+  global property contentDescription: String = null
+  global property enabled: Bool = true
+
+  global event click()
+  global event longPress()
+  global event focus()
+  global event blur()
+
+  style_type Length = dimension(dp, sp, px, %)
+  style_type TextSize = dimension(sp, dp, px)
+  style_type Angle = dimension(deg, unitless)
+  style_type ShapeKind = rectangle | rounded | circle | pill | capsule | none
+  style_type FontWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | thin | extralight | light | normal | medium | semibold | bold | extrabold | black
+  style_type TextAlign = start | end | left | right | center | justify
+  style_type TextOverflow = clip | ellipsis | visible
+  style_type ContentScale = fit | crop | fillBounds | fillWidth | fillHeight | inside | none
+  style_type Arrangement = start | end | center | space-between | space-around | space-evenly | top | bottom
+  style_type Alignment = start | center | end | top | bottom | stretch | center-vertically | center-horizontally
+  style_type Overflow = visible | hidden | scroll | clip
+  style_type HapticKind = long-press | text-handle-move | confirm | reject | click | none
+  style_type RippleKind = bounded | unbounded | none
+
+  // Universal Compose Modifier sizing, spacing, insets, transforms, and interaction styles
+  style_group modifier {
+    width: Length;
+    height: Length;
+    min-width: Length;
+    min-height: Length;
+    max-width: Length;
+    max-height: Length;
+    aspect-ratio: number(0..);
+    padding: Length;
+    padding-top: Length;
+    padding-right: Length;
+    padding-bottom: Length;
+    padding-left: Length;
+    padding-horizontal: Length;
+    padding-vertical: Length;
+    padding-start: Length;
+    padding-end: Length;
+    margin: Length;
+    margin-top: Length;
+    margin-right: Length;
+    margin-bottom: Length;
+    margin-left: Length;
+    margin-horizontal: Length;
+    margin-vertical: Length;
+    margin-start: Length;
+    margin-end: Length;
+    weight: number(0..);
+    flex-grow: number(0..);
+    flex-shrink: number(0..);
+    align-self: Alignment;
+    offset-x: Length;
+    offset-y: Length;
+    top: Length;
+    left: Length;
+    z-index: number;
+    opacity: number(0..1);
+    scale: number(0..);
+    rotation: Angle;
+    rotate: Angle;
+    blur: Length;
+    overflow: Overflow;
+    overflow-x: Overflow;
+    overflow-y: Overflow;
+    safe-area-inset: any;
+    safe-area: any;
+    ime-padding: any;
+    haptic: HapticKind;
+    ripple: RippleKind;
+  }
+
+  // Background, border, clipping shape, corner radius, elevation, and tint styles
+  style_group surface {
+    background: color;
+    background-color: color;
+    border: any;
+    border-width: Length;
+    border-color: color;
+    corner-radius: Length;
+    border-radius: Length;
+    shape: ShapeKind;
+    elevation: Length;
+    tonal-elevation: Length;
+    shadow-elevation: Length;
+    tint: color;
+  }
+
+  // Compose Arrangement, Alignment, and flex/flow container layout styles
+  style_group layout {
+    display: flex | block | none;
+    flex-direction: row | column | row-reverse | column-reverse;
+    flex-wrap: nowrap | wrap | wrap-reverse;
+    align-items: Alignment;
+    justify-content: Arrangement;
+    gap: Length;
+    row-gap: Length;
+    column-gap: Length;
+  }
+
+  // Compose TextStyle typography properties
+  style_group typography {
+    color: color;
+    font-family: string;
+    font-size: TextSize;
+    font-weight: FontWeight;
+    font-style: normal | italic;
+    line-height: TextSize;
+    letter-spacing: TextSize;
+    text-align: TextAlign;
+    text-decoration: none | underline | line-through;
+    text-overflow: TextOverflow;
+    max-lines: number(1..);
+    white-space: normal | nowrap;
+  }
+
+  // --- Layout Composables (androidx.compose.foundation.layout) ---
+
+  provides component Box {
+    doc: "Jetpack Compose Foundation layout container that stacks children on top of one another with configurable content alignment."
+    styles: [modifier, surface, layout]
+    property contentAlignment: String = "topStart"
+    property propagateMinConstraints: Bool = false
+    slot default
+  }
+
+  provides component BoxWithConstraints {
+    doc: "Jetpack Compose Foundation layout container exposing incoming layout min/max constraints to responsive children."
+    styles: [modifier, surface, layout]
+    property contentAlignment: String = "topStart"
+    property propagateMinConstraints: Bool = false
+    slot default
+  }
+
+  provides component Column {
+    doc: "Jetpack Compose Foundation layout container arranging children sequentially along the vertical axis."
+    styles: [modifier, surface, layout]
+    property verticalArrangement: String = "top"
+    property horizontalAlignment: String = "start"
+    property spacing: Float = 0.0
+    slot default
+  }
+
+  provides component Row {
+    doc: "Jetpack Compose Foundation layout container arranging children sequentially along the horizontal axis."
+    styles: [modifier, surface, layout]
+    property horizontalArrangement: String = "start"
+    property verticalAlignment: String = "top"
+    property spacing: Float = 0.0
+    slot default
+  }
+
+  provides component FlowRow {
+    doc: "Jetpack Compose Foundation horizontal flow layout that wraps children onto new rows when horizontal space is exhausted."
+    styles: [modifier, surface, layout]
+    property horizontalArrangement: String = "start"
+    property verticalArrangement: String = "top"
+    property maxItemsInEachRow: Int = 0
+    property maxLines: Int = 0
+    slot default
+  }
+
+  provides component FlowColumn {
+    doc: "Jetpack Compose Foundation vertical flow layout that wraps children into new columns when vertical space is exhausted."
+    styles: [modifier, surface, layout]
+    property verticalArrangement: String = "top"
+    property horizontalArrangement: String = "start"
+    property maxItemsInEachColumn: Int = 0
+    property maxLines: Int = 0
+    slot default
+  }
+
+  provides component Spacer {
+    doc: "Jetpack Compose Foundation empty layout element representing whitespace sized via Modifier."
+    styles: [modifier]
+    slot none
+  }
+
+  // --- Lazy Lists, Grids & Pagers (androidx.compose.foundation.lazy / pager) ---
+
+  provides component LazyColumn {
+    doc: "Jetpack Compose Foundation vertically scrolling lazy list that composes and lays out only visible items."
+    styles: [modifier, surface, layout]
+    property reverseLayout: Bool = false
+    property userScrollEnabled: Bool = true
+    property verticalArrangement: String = "top"
+    property horizontalAlignment: String = "start"
+    property contentPadding: Float = 0.0
+    property itemSpacing: Float = 0.0
+    event scroll(firstVisibleIndex: Int, scrollOffset: Int)
+    slot default
+    slot stickyHeader
+  }
+
+  provides component LazyRow {
+    doc: "Jetpack Compose Foundation horizontally scrolling lazy list that composes and lays out only visible items."
+    styles: [modifier, surface, layout]
+    property reverseLayout: Bool = false
+    property userScrollEnabled: Bool = true
+    property horizontalArrangement: String = "start"
+    property verticalAlignment: String = "top"
+    property contentPadding: Float = 0.0
+    property itemSpacing: Float = 0.0
+    event scroll(firstVisibleIndex: Int, scrollOffset: Int)
+    slot default
+    slot stickyHeader
+  }
+
+  provides component LazyVerticalGrid {
+    doc: "Jetpack Compose Foundation vertically scrolling lazy grid with fixed column count or adaptive minimum column width."
+    styles: [modifier, surface, layout]
+    property columns: Int = 2
+    property minColumnWidth: Float = 0.0
+    property reverseLayout: Bool = false
+    property userScrollEnabled: Bool = true
+    property contentPadding: Float = 0.0
+    property horizontalSpacing: Float = 8.0
+    property verticalSpacing: Float = 8.0
+    event scroll(firstVisibleIndex: Int, scrollOffset: Int)
+    slot default
+  }
+
+  provides component LazyHorizontalGrid {
+    doc: "Jetpack Compose Foundation horizontally scrolling lazy grid with fixed row count or adaptive minimum row height."
+    styles: [modifier, surface, layout]
+    property rows: Int = 2
+    property minRowHeight: Float = 0.0
+    property reverseLayout: Bool = false
+    property userScrollEnabled: Bool = true
+    property contentPadding: Float = 0.0
+    property horizontalSpacing: Float = 8.0
+    property verticalSpacing: Float = 8.0
+    event scroll(firstVisibleIndex: Int, scrollOffset: Int)
+    slot default
+  }
+
+  provides component LazyVerticalStaggeredGrid {
+    doc: "Jetpack Compose Foundation vertically scrolling staggered masonry grid supporting variable-height items."
+    styles: [modifier, surface, layout]
+    property columns: Int = 2
+    property minColumnWidth: Float = 0.0
+    property reverseLayout: Bool = false
+    property userScrollEnabled: Bool = true
+    property contentPadding: Float = 0.0
+    property verticalItemSpacing: Float = 8.0
+    property horizontalSpacing: Float = 8.0
+    event scroll(firstVisibleIndex: Int, scrollOffset: Int)
+    slot default
+  }
+
+  provides component HorizontalPager {
+    doc: "Jetpack Compose Foundation horizontally swipeable page carousel."
+    styles: [modifier, surface, layout]
+    property pageCount: Int
+    property currentPage: Int = 0
+    property beyondViewportPageCount: Int = 0
+    property pageSpacing: Float = 0.0
+    property userScrollEnabled: Bool = true
+    property reverseLayout: Bool = false
+    event pageChange(page: Int)
+    slot default
+  }
+
+  provides component VerticalPager {
+    doc: "Jetpack Compose Foundation vertically swipeable page container."
+    styles: [modifier, surface, layout]
+    property pageCount: Int
+    property currentPage: Int = 0
+    property beyondViewportPageCount: Int = 0
+    property pageSpacing: Float = 0.0
+    property userScrollEnabled: Bool = true
+    property reverseLayout: Bool = false
+    event pageChange(page: Int)
+    slot default
+  }
+
+  // --- Text, Input & Selection (androidx.compose.foundation.text) ---
+
+  provides component BasicText {
+    doc: "Jetpack Compose Foundation unstyled text primitive displaying string or inline child text."
+    styles: [modifier, typography]
+    property text: String = ""
+    property softWrap: Bool = true
+    property overflow: String = "clip"
+    property maxLines: Int = 0
+    property minLines: Int = 1
+    slot default
+  }
+
+  provides component BasicTextField {
+    doc: "Jetpack Compose Foundation unstyled editable text input field with IME configuration and decoration box."
+    styles: [modifier, surface, typography]
+    property value: String = ""
+    property readOnly: Bool = false
+    property singleLine: Bool = false
+    property maxLines: Int = 0
+    property minLines: Int = 1
+    property keyboardType: String = "text"
+    property imeAction: String = "default"
+    property cursorColor: String = ""
+    event valueChange(value: String)
+    event imeAction()
+    slot decorationBox
+  }
+
+  provides component BasicSecureTextField {
+    doc: "Jetpack Compose Foundation unstyled secret/password text input field with configurable character obfuscation."
+    styles: [modifier, surface, typography]
+    property value: String = ""
+    property textObfuscationMode: String = "revealLastTyped"
+    property textObfuscationCharacter: String = "•"
+    property readOnly: Bool = false
+    property keyboardType: String = "password"
+    property imeAction: String = "done"
+    event valueChange(value: String)
+    event imeAction()
+    slot decorator
+  }
+
+  provides component SelectionContainer {
+    doc: "Jetpack Compose Foundation container enabling user text selection and copy handles for descendant text composables."
+    styles: [modifier]
+    slot default
+  }
+
+  // --- Graphics, Media & Surface (androidx.compose.foundation / ui) ---
+
+  provides component Image {
+    doc: "Jetpack Compose Foundation image composable rendering local drawable, bitmap, or vector painter resources."
+    styles: [modifier, surface]
+    style content-scale: ContentScale;
+    property src: String
+    property alignment: String = "center"
+    property contentScale: String = "fit"
+    property alpha: Float = 1.0
+    slot none
+  }
+
+  provides component AsyncImage {
+    doc: "Asynchronous URI/network image composable for Jetpack Compose with crossfade, scaling, and placeholder/error slots."
+    styles: [modifier, surface]
+    style content-scale: ContentScale;
+    property model: String
+    property alignment: String = "center"
+    property contentScale: String = "fit"
+    property alpha: Float = 1.0
+    property crossfade: Bool = true
+    event load()
+    event error(message: String)
+    slot placeholder
+    slot error
+  }
+
+  provides component Canvas {
+    doc: "Jetpack Compose Foundation 2D drawing surface backed by DrawScope."
+    styles: [modifier, surface]
+    event draw()
+    slot none
+  }
+
+  provides component Surface {
+    doc: "Core Jetpack Compose surface container providing clipping shape, background color, border, tonal/shadow elevation, and click handling."
+    styles: [modifier, surface, layout]
+    property color: String = ""
+    property contentColor: String = ""
+    property tonalElevation: Float = 0.0
+    property shadowElevation: Float = 0.0
+    property clickable: Bool = false
+    event click()
+    slot default
+  }
+
+  // --- Windows & Android View Interop (androidx.compose.ui.window / viewinterop) ---
+
+  provides component Dialog {
+    doc: "Jetpack Compose Core UI modal window dialog floating above the current screen hierarchy."
+    styles: [modifier, surface]
+    property open: Bool = true
+    property dismissOnBackPress: Bool = true
+    property dismissOnClickOutside: Bool = true
+    property usePlatformDefaultWidth: Bool = true
+    property decorFitsSystemWindows: Bool = true
+    event dismissRequest()
+    slot default
+  }
+
+  provides component Popup {
+    doc: "Jetpack Compose Core UI anchored overlay window positioned relative to its parent composable."
+    styles: [modifier, surface]
+    property open: Bool = true
+    property alignment: String = "topStart"
+    property offsetX: Int = 0
+    property offsetY: Int = 0
+    property focusable: Bool = false
+    property dismissOnBackPress: Bool = true
+    property dismissOnClickOutside: Bool = true
+    event dismissRequest()
+    slot default
+  }
+
+  provides component AndroidView {
+    doc: "Jetpack Compose UI interoperability host embedding a classic Android View hierarchy (e.g. WebView, MapView, SurfaceView)."
+    styles: [modifier, surface]
+    property viewType: String
+    property props: String = ""
+    event ready()
+    event message(payload: String)
+    slot none
+  }
+}
+
+module std {
+  component Box {
+    fun render {
+      <android::Box>
+        <slot />
+      </android::Box>
+    }
+  }
+
+  component Column {
+    fun render {
+      <android::Column>
+        <slot />
+      </android::Column>
+    }
+  }
+
+  component Row {
+    fun render {
+      <android::Row>
+        <slot />
+      </android::Row>
+    }
+  }
+
+  component Text {
+    fun render {
+      <android::BasicText>
+        <slot />
+      </android::BasicText>
+    }
+  }
+
+  component Heading {
+    property level: Int = 1
+
+    style heading {
+      font-weight: bold;
+      font-size: 24sp;
+    }
+
+    fun render {
+      <android::BasicText::heading yuai:role="heading">
+        <slot />
+      </android::BasicText>
+    }
+  }
+
+  component Button {
+    property disabled: Bool = false
+    event click()
+
+    style button {
+      corner-radius: 8dp;
+      padding-horizontal: 16dp;
+      padding-vertical: 10dp;
+    }
+
+    fun render {
+      <android::Surface::button clickable={true} enabled={!disabled} yuai:role="button" yuai:disabled={disabled} onClick={emit click()}>
+        <slot />
+      </android::Surface>
+    }
+  }
+
+  component Image {
+    property src: String
+    property alt: String = ""
+
+    fun render {
+      <android::AsyncImage model={src} contentDescription={alt} />
+    }
+  }
+
+  component ScrollView {
+    fun render {
+      <android::LazyColumn>
+        <slot />
+      </android::LazyColumn>
+    }
+  }
+
+  component Dialog {
+    property open: Bool = false
+    event close()
+
+    fun render {
+      {if open {
+        <android::Dialog open={open} yuai:role="dialog" yuai:focus-trap={true} onDismissRequest={emit close()}>
+          <slot />
+        </android::Dialog>
+      }}
+    }
+  }
+}

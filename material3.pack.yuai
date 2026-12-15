@@ -1,0 +1,838 @@
+// Material 3 (`androidx.compose.material3`) Add-On Pack for the Android Jetpack Compose Port
+// Requires `android.port.yuai` (`port android`).
+
+pack material3 for android {
+  capabilities: [material_you, dynamic_color]
+  protocols: [a11y, focus, tooltip]
+
+  // Material 3 container/content token overrides and tonal elevation
+  style_group m3_container {
+    container-color: color;
+    content-color: color;
+    disabled-container-color: color;
+    disabled-content-color: color;
+    tonal-elevation: Length;
+    shadow-elevation: Length;
+  }
+
+  // --- App Structure & Navigation ---
+
+  provides component Scaffold {
+    doc: "Material 3 top-level screen layout structure providing slots for top bar, bottom bar, snackbar host, floating action button, and body content."
+    styles: [modifier, surface, layout, m3_container]
+    property containerColor: String = ""
+    property contentColor: String = ""
+    property floatingActionButtonPosition: String = "end"
+    slot default
+    slot topBar
+    slot bottomBar
+    slot snackbarHost
+    slot floatingActionButton
+  }
+
+  provides component TopAppBar {
+    doc: "Material 3 small top app bar displaying title, navigation icon, and trailing actions."
+    styles: [modifier, surface, m3_container]
+    property title: String = ""
+    property scrollBehavior: String = "pinned"
+    property expandedHeight: Float = 64.0
+    property containerColor: String = ""
+    property titleContentColor: String = ""
+    event navClick()
+    slot title
+    slot navigationIcon
+    slot actions
+  }
+
+  provides component CenterAlignedTopAppBar {
+    doc: "Material 3 small top app bar with a horizontally centered title, leading navigation icon, and trailing actions."
+    styles: [modifier, surface, m3_container]
+    property title: String = ""
+    property scrollBehavior: String = "pinned"
+    property expandedHeight: Float = 64.0
+    property containerColor: String = ""
+    property titleContentColor: String = ""
+    event navClick()
+    slot title
+    slot navigationIcon
+    slot actions
+  }
+
+  provides component MediumTopAppBar {
+    doc: "Material 3 medium top app bar that collapses from two rows to a single row on scroll."
+    styles: [modifier, surface, m3_container]
+    property title: String = ""
+    property scrollBehavior: String = "exitUntilCollapsed"
+    property collapsedHeight: Float = 64.0
+    property expandedHeight: Float = 112.0
+    property containerColor: String = ""
+    property titleContentColor: String = ""
+    event navClick()
+    slot title
+    slot navigationIcon
+    slot actions
+  }
+
+  provides component LargeTopAppBar {
+    doc: "Material 3 large top app bar with a prominent collapsible headline for top-level destinations."
+    styles: [modifier, surface, m3_container]
+    property title: String = ""
+    property scrollBehavior: String = "exitUntilCollapsed"
+    property collapsedHeight: Float = 64.0
+    property expandedHeight: Float = 152.0
+    property containerColor: String = ""
+    property titleContentColor: String = ""
+    event navClick()
+    slot title
+    slot navigationIcon
+    slot actions
+  }
+
+  provides component BottomAppBar {
+    doc: "Material 3 bottom app bar displaying primary navigation actions and an optional embedded floating action button."
+    styles: [modifier, surface, m3_container]
+    property containerColor: String = ""
+    property contentColor: String = ""
+    property tonalElevation: Float = 3.0
+    slot default
+    slot actions
+    slot floatingActionButton
+  }
+
+  provides component NavigationBar {
+    doc: "Material 3 bottom navigation bar for switching between top-level mobile destinations."
+    styles: [modifier, surface, m3_container]
+    property selectedIndex: Int = 0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    property tonalElevation: Float = 3.0
+    event select(index: Int)
+    slot default
+  }
+
+  provides component NavigationBarItem {
+    doc: "Individual destination item inside a Material 3 NavigationBar."
+    styles: [modifier, typography]
+    property selected: Bool
+    property label: String = ""
+    property icon: String = ""
+    property alwaysShowLabel: Bool = true
+    property enabled: Bool = true
+    event click()
+    slot icon
+    slot label
+  }
+
+  provides component NavigationRail {
+    doc: "Material 3 vertical navigation rail for tablet, foldable, and large-screen layouts."
+    styles: [modifier, surface, m3_container]
+    property selectedIndex: Int = 0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event select(index: Int)
+    slot default
+    slot header
+  }
+
+  provides component NavigationRailItem {
+    doc: "Individual destination item inside a Material 3 NavigationRail."
+    styles: [modifier, typography]
+    property selected: Bool
+    property label: String = ""
+    property icon: String = ""
+    property alwaysShowLabel: Bool = true
+    property enabled: Bool = true
+    event click()
+    slot icon
+    slot label
+  }
+
+  provides component ModalNavigationDrawer {
+    doc: "Material 3 modal navigation drawer sliding over main screen content with scrim overlay."
+    styles: [modifier, surface, m3_container]
+    property open: Bool = false
+    property gesturesEnabled: Bool = true
+    property scrimColor: String = ""
+    event openChange(open: Bool)
+    slot default
+    slot drawerContent
+  }
+
+  provides component PermanentNavigationDrawer {
+    doc: "Material 3 permanently visible side navigation drawer for large screens and tablets."
+    styles: [modifier, surface, m3_container]
+    slot default
+    slot drawerContent
+  }
+
+  // --- Bottom Sheets ---
+
+  provides component ModalBottomSheet {
+    doc: "Material 3 modal bottom sheet sliding up from the bottom edge of the screen over a scrim."
+    styles: [modifier, surface, m3_container]
+    property open: Bool = true
+    property skipPartiallyExpanded: Bool = false
+    property tonalElevation: Float = 0.0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    property scrimColor: String = ""
+    event dismissRequest()
+    slot default
+    slot dragHandle
+  }
+
+  provides component BottomSheetScaffold {
+    doc: "Material 3 scaffold pairing main screen content with a persistent standard bottom sheet."
+    styles: [modifier, surface, m3_container]
+    property sheetPeekHeight: Float = 56.0
+    property sheetMaxWidth: Float = 640.0
+    property sheetSwipeEnabled: Bool = true
+    property sheetShadowElevation: Float = 0.0
+    property sheetTonalElevation: Float = 0.0
+    property expanded: Bool = false
+    event expandedChange(expanded: Bool)
+    slot default
+    slot sheetContent
+    slot sheetDragHandle
+    slot topBar
+    slot snackbarHost
+  }
+
+  // --- Buttons & FABs ---
+
+  provides component FloatingActionButton {
+    doc: "Material 3 floating action button representing the primary screen action."
+    styles: [modifier, surface, m3_container]
+    property containerColor: String = ""
+    property contentColor: String = ""
+    property elevation: Float = 6.0
+    property size: String = "normal"
+    event click()
+    slot default
+  }
+
+  provides component ExtendedFloatingActionButton {
+    doc: "Material 3 extended floating action button displaying an icon and collapsible text label."
+    styles: [modifier, surface, typography, m3_container]
+    property text: String = ""
+    property icon: String = ""
+    property expanded: Bool = true
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event click()
+    slot default
+    slot icon
+    slot text
+  }
+
+  provides component Button {
+    doc: "Material 3 high-emphasis filled button."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String = ""
+    property enabled: Bool = true
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event click()
+    slot default
+    slot icon
+  }
+
+  provides component FilledTonalButton {
+    doc: "Material 3 medium-emphasis filled tonal button using secondary container tokens."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String = ""
+    property enabled: Bool = true
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event click()
+    slot default
+    slot icon
+  }
+
+  provides component OutlinedButton {
+    doc: "Material 3 medium-emphasis button with an outline stroke and transparent container."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String = ""
+    property enabled: Bool = true
+    property contentColor: String = ""
+    event click()
+    slot default
+    slot icon
+  }
+
+  provides component ElevatedButton {
+    doc: "Material 3 elevated button with subtle shadow separation over patterned or colored backgrounds."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String = ""
+    property enabled: Bool = true
+    property elevation: Float = 1.0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event click()
+    slot default
+    slot icon
+  }
+
+  provides component TextButton {
+    doc: "Material 3 low-emphasis borderless text action button."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String = ""
+    property enabled: Bool = true
+    property contentColor: String = ""
+    event click()
+    slot default
+    slot icon
+  }
+
+  provides component IconButton {
+    doc: "Material 3 icon button supporting standard, filled, filledTonal, outlined, and toggleable modes."
+    styles: [modifier, surface, m3_container]
+    property icon: String = ""
+    property variant: String = "standard"
+    property enabled: Bool = true
+    property toggleable: Bool = false
+    property checked: Bool = false
+    event click()
+    event checkedChange(checked: Bool)
+    slot default
+  }
+
+  provides component SegmentedButton {
+    doc: "Material 3 option segment inside a single-choice or multi-choice segmented button row."
+    styles: [modifier, surface, typography, m3_container]
+    property selected: Bool
+    property label: String = ""
+    property icon: String = ""
+    property enabled: Bool = true
+    event click()
+    event checkedChange(checked: Bool)
+    slot default
+    slot icon
+  }
+
+  // --- Typography & Text Input ---
+
+  provides component Text {
+    doc: "Material 3 themed text composable adopting LocalTextStyle and LocalContentColor."
+    styles: [modifier, typography]
+    property text: String = ""
+    property textStyle: String = "bodyMedium"
+    property color: String = ""
+    property softWrap: Bool = true
+    property overflow: String = "clip"
+    property maxLines: Int = 0
+    property minLines: Int = 1
+    slot default
+  }
+
+  provides component TextField {
+    doc: "Material 3 filled text input field with floating label, supporting text, prefix/suffix, and validation state."
+    styles: [modifier, surface, typography, m3_container]
+    property value: String = ""
+    property label: String = ""
+    property placeholder: String = ""
+    property supportingText: String = ""
+    property prefix: String = ""
+    property suffix: String = ""
+    property isError: Bool = false
+    property singleLine: Bool = false
+    property maxLines: Int = 0
+    property minLines: Int = 1
+    property readOnly: Bool = false
+    property enabled: Bool = true
+    property keyboardType: String = "text"
+    property imeAction: String = "default"
+    event valueChange(value: String)
+    event imeAction()
+    slot leadingIcon
+    slot trailingIcon
+    slot label
+    slot placeholder
+    slot prefix
+    slot suffix
+    slot supportingText
+  }
+
+  provides component OutlinedTextField {
+    doc: "Material 3 outlined text input field with floating label, supporting text, prefix/suffix, and validation state."
+    styles: [modifier, surface, typography, m3_container]
+    property value: String = ""
+    property label: String = ""
+    property placeholder: String = ""
+    property supportingText: String = ""
+    property prefix: String = ""
+    property suffix: String = ""
+    property isError: Bool = false
+    property singleLine: Bool = false
+    property maxLines: Int = 0
+    property minLines: Int = 1
+    property readOnly: Bool = false
+    property enabled: Bool = true
+    property keyboardType: String = "text"
+    property imeAction: String = "default"
+    event valueChange(value: String)
+    event imeAction()
+    slot leadingIcon
+    slot trailingIcon
+    slot label
+    slot placeholder
+    slot prefix
+    slot suffix
+    slot supportingText
+  }
+
+  // --- Selection & Sliders ---
+
+  provides component Checkbox {
+    doc: "Material 3 binary selection checkbox."
+    styles: [modifier]
+    property checked: Bool
+    property enabled: Bool = true
+    event checkedChange(checked: Bool)
+    slot none
+  }
+
+  provides component TriStateCheckbox {
+    doc: "Material 3 three-state checkbox supporting on, off, and indeterminate states."
+    styles: [modifier]
+    property state: String = "off"
+    property enabled: Bool = true
+    event click()
+    slot none
+  }
+
+  provides component Switch {
+    doc: "Material 3 toggle switch for binary on/off settings."
+    styles: [modifier]
+    property checked: Bool
+    property enabled: Bool = true
+    event checkedChange(checked: Bool)
+    slot thumbContent
+  }
+
+  provides component RadioButton {
+    doc: "Material 3 radio button for mutually exclusive single-choice selection."
+    styles: [modifier]
+    property selected: Bool
+    property enabled: Bool = true
+    event click()
+    slot none
+  }
+
+  provides component Slider {
+    doc: "Material 3 continuous or discrete single-value slider."
+    styles: [modifier]
+    property value: Float = 0.0
+    property min: Float = 0.0
+    property max: Float = 1.0
+    property steps: Int = 0
+    property enabled: Bool = true
+    event valueChange(value: Float)
+    event valueChangeFinished()
+    slot thumb
+    slot track
+  }
+
+  provides component RangeSlider {
+    doc: "Material 3 dual-thumb slider for selecting lower and upper bounds within a range."
+    styles: [modifier]
+    property start: Float = 0.0
+    property end: Float = 1.0
+    property min: Float = 0.0
+    property max: Float = 1.0
+    property steps: Int = 0
+    property enabled: Bool = true
+    event valueChange(start: Float, end: Float)
+    event valueChangeFinished()
+    slot startThumb
+    slot endThumb
+    slot track
+  }
+
+  // --- Cards, Chips, Badges, Lists & Dividers ---
+
+  provides component Card {
+    doc: "Material 3 filled card container grouping related content and actions."
+    styles: [modifier, surface, layout, m3_container]
+    property clickable: Bool = false
+    property enabled: Bool = true
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event click()
+    slot default
+  }
+
+  provides component ElevatedCard {
+    doc: "Material 3 elevated card container with shadow and tonal elevation separation."
+    styles: [modifier, surface, layout, m3_container]
+    property clickable: Bool = false
+    property enabled: Bool = true
+    property elevation: Float = 1.0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event click()
+    slot default
+  }
+
+  provides component OutlinedCard {
+    doc: "Material 3 outlined card container with a subtle hairline border."
+    styles: [modifier, surface, layout, m3_container]
+    property clickable: Bool = false
+    property enabled: Bool = true
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event click()
+    slot default
+  }
+
+  provides component AssistChip {
+    doc: "Material 3 assist chip representing smart or automated contextual actions."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String
+    property elevated: Bool = false
+    property enabled: Bool = true
+    event click()
+    slot leadingIcon
+    slot trailingIcon
+  }
+
+  provides component FilterChip {
+    doc: "Material 3 selectable filter chip displaying a checkmark when selected."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String
+    property selected: Bool
+    property elevated: Bool = false
+    property enabled: Bool = true
+    event click()
+    slot leadingIcon
+    slot trailingIcon
+  }
+
+  provides component InputChip {
+    doc: "Material 3 input chip representing user-entered entities with optional avatar and dismiss action."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String
+    property selected: Bool = false
+    property enabled: Bool = true
+    event click()
+    event dismiss()
+    slot avatar
+    slot leadingIcon
+    slot trailingIcon
+  }
+
+  provides component SuggestionChip {
+    doc: "Material 3 suggestion chip offering dynamically generated quick-reply or search suggestions."
+    styles: [modifier, surface, typography, m3_container]
+    property label: String
+    property elevated: Bool = false
+    property enabled: Bool = true
+    event click()
+    slot icon
+  }
+
+  provides component Badge {
+    doc: "Material 3 compact notification badge displaying a dot or short count/status label."
+    styles: [modifier, surface, typography, m3_container]
+    property text: String = ""
+    property containerColor: String = ""
+    property contentColor: String = ""
+    slot default
+  }
+
+  provides component BadgedBox {
+    doc: "Material 3 anchor container positioning a Badge over the corner of an icon or control."
+    styles: [modifier]
+    slot default
+    slot badge
+  }
+
+  provides component ListItem {
+    doc: "Material 3 one-, two-, or three-line list row with headline, overline, supporting text, and leading/trailing slots."
+    styles: [modifier, surface, typography, m3_container]
+    property headline: String
+    property overline: String = ""
+    property supportingText: String = ""
+    property trailingSupportingText: String = ""
+    property tonalElevation: Float = 0.0
+    property shadowElevation: Float = 0.0
+    event click()
+    slot leadingContent
+    slot trailingContent
+    slot overlineContent
+    slot supportingContent
+  }
+
+  provides component HorizontalDivider {
+    doc: "Material 3 horizontal hairline separator."
+    styles: [modifier]
+    property thickness: Float = 1.0
+    property color: String = ""
+    slot none
+  }
+
+  provides component VerticalDivider {
+    doc: "Material 3 vertical hairline separator."
+    styles: [modifier]
+    property thickness: Float = 1.0
+    property color: String = ""
+    slot none
+  }
+
+  // --- Dialogs & Pickers ---
+
+  provides component AlertDialog {
+    doc: "Material 3 modal alert dialog with optional icon, title, body text, and confirm/dismiss buttons."
+    styles: [modifier, surface, m3_container]
+    property open: Bool = true
+    property title: String = ""
+    property text: String = ""
+    property confirmText: String = "OK"
+    property dismissText: String = ""
+    property tonalElevation: Float = 6.0
+    property dismissOnBackPress: Bool = true
+    property dismissOnClickOutside: Bool = true
+    event confirm()
+    event dismissRequest()
+    slot default
+    slot icon
+    slot title
+    slot confirmButton
+    slot dismissButton
+  }
+
+  provides component BasicAlertDialog {
+    doc: "Material 3 unstyled modal dialog container for custom Material dialog content."
+    styles: [modifier, surface]
+    property open: Bool = true
+    property dismissOnBackPress: Bool = true
+    property dismissOnClickOutside: Bool = true
+    event dismissRequest()
+    slot default
+  }
+
+  provides component DatePicker {
+    doc: "Material 3 calendar and text-input date picker."
+    styles: [modifier, surface, m3_container]
+    property selectedDateMillis: Int = 0
+    property displayMode: String = "picker"
+    property showModeToggle: Bool = true
+    event dateSelect(dateMillis: Int)
+    slot title
+    slot headline
+  }
+
+  provides component DateRangePicker {
+    doc: "Material 3 calendar picker for selecting a start and end date range."
+    styles: [modifier, surface, m3_container]
+    property startDateMillis: Int = 0
+    property endDateMillis: Int = 0
+    property displayMode: String = "picker"
+    property showModeToggle: Bool = true
+    event rangeSelect(startDateMillis: Int, endDateMillis: Int)
+    slot title
+    slot headline
+  }
+
+  provides component TimePicker {
+    doc: "Material 3 clock dial or keyboard time picker."
+    styles: [modifier, surface, m3_container]
+    property hour: Int = 0
+    property minute: Int = 0
+    property is24Hour: Bool = false
+    property layoutType: String = "vertical"
+    event timeChange(hour: Int, minute: Int)
+    slot none
+  }
+
+  // --- Search, Tabs, Feedback & Progress ---
+
+  provides component SearchBar {
+    doc: "Material 3 expandable search bar with query input field and search results container."
+    styles: [modifier, surface, typography, m3_container]
+    property query: String = ""
+    property expanded: Bool = false
+    property placeholder: String = ""
+    property enabled: Bool = true
+    property tonalElevation: Float = 6.0
+    property shadowElevation: Float = 0.0
+    event queryChange(query: String)
+    event search(query: String)
+    event expandedChange(expanded: Bool)
+    slot default
+    slot leadingIcon
+    slot trailingIcon
+  }
+
+  provides component TabRow {
+    doc: "Material 3 fixed-width horizontal tab bar with active selection indicator."
+    styles: [modifier, surface, m3_container]
+    property selectedTabIndex: Int = 0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event select(index: Int)
+    slot default
+    slot indicator
+    slot divider
+  }
+
+  provides component ScrollableTabRow {
+    doc: "Material 3 horizontally scrollable tab bar for displaying many sibling views."
+    styles: [modifier, surface, m3_container]
+    property selectedTabIndex: Int = 0
+    property edgePadding: Float = 52.0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event select(index: Int)
+    slot default
+    slot indicator
+    slot divider
+  }
+
+  provides component PrimaryTabRow {
+    doc: "Material 3 primary top-level tab row with pill-shaped indicator beneath the active tab."
+    styles: [modifier, surface, m3_container]
+    property selectedTabIndex: Int = 0
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event select(index: Int)
+    slot default
+    slot indicator
+    slot divider
+  }
+
+  provides component Tab {
+    doc: "Individual tab destination inside a Material 3 TabRow, PrimaryTabRow, or ScrollableTabRow."
+    styles: [modifier, typography]
+    property selected: Bool
+    property text: String = ""
+    property icon: String = ""
+    property enabled: Bool = true
+    event click()
+    slot default
+    slot icon
+    slot text
+  }
+
+  provides component Snackbar {
+    doc: "Material 3 transient feedback banner with message text, optional action, and dismiss button."
+    styles: [modifier, surface, typography, m3_container]
+    property message: String
+    property actionLabel: String = ""
+    property actionOnNewLine: Bool = false
+    property withDismissAction: Bool = false
+    property containerColor: String = ""
+    property contentColor: String = ""
+    event action()
+    event dismiss()
+    slot default
+    slot action
+    slot dismissAction
+  }
+
+  provides component SnackbarHost {
+    doc: "Material 3 host container managing the queue and presentation of transient snackbars."
+    styles: [modifier]
+    property message: String = ""
+    property actionLabel: String = ""
+    property withDismissAction: Bool = false
+    property duration: String = "short"
+    event action()
+    event dismiss()
+    slot default
+  }
+
+  provides component CircularProgressIndicator {
+    doc: "Material 3 circular progress indicator supporting determinate (0.0..1.0) and indeterminate (null) modes."
+    styles: [modifier]
+    property progress: Float = null
+    property strokeWidth: Float = 4.0
+    property color: String = ""
+    property trackColor: String = ""
+    property strokeCap: String = "round"
+    slot none
+  }
+
+  provides component LinearProgressIndicator {
+    doc: "Material 3 linear horizontal progress bar supporting determinate (0.0..1.0) and indeterminate (null) modes."
+    styles: [modifier]
+    property progress: Float = null
+    property color: String = ""
+    property trackColor: String = ""
+    property strokeCap: String = "round"
+    slot none
+  }
+
+  provides component PullToRefreshBox {
+    doc: "Material 3 pull-to-refresh container wrapping scrollable content with a refresh indicator."
+    styles: [modifier, surface]
+    property isRefreshing: Bool = false
+    property contentAlignment: String = "topStart"
+    event refresh()
+    slot default
+    slot indicator
+  }
+
+  // --- Menus, Tooltips & Icons ---
+
+  provides component DropdownMenu {
+    doc: "Material 3 popup menu anchored to its parent composable."
+    styles: [modifier, surface, m3_container]
+    property expanded: Bool = false
+    property offsetX: Float = 0.0
+    property offsetY: Float = 0.0
+    property tonalElevation: Float = 3.0
+    property shadowElevation: Float = 3.0
+    property containerColor: String = ""
+    event dismissRequest()
+    slot default
+  }
+
+  provides component DropdownMenuItem {
+    doc: "Selectable action row inside a Material 3 DropdownMenu."
+    styles: [modifier, typography]
+    property text: String
+    property enabled: Bool = true
+    event click()
+    slot leadingIcon
+    slot trailingIcon
+  }
+
+  provides component TooltipBox {
+    doc: "Material 3 tooltip wrapper presenting a plain or rich tooltip on long press or hover."
+    styles: [modifier, surface]
+    property text: String = ""
+    property title: String = ""
+    property rich: Bool = false
+    property persistent: Bool = false
+    property enableUserInput: Bool = true
+    property focusable: Bool = true
+    event dismiss()
+    slot default
+    slot tooltip
+    slot action
+  }
+
+  provides component ExposedDropdownMenuBox {
+    doc: "Material 3 exposed dropdown menu box pairing an anchor text field with an attached popup menu."
+    styles: [modifier, surface]
+    property expanded: Bool = false
+    property label: String = ""
+    property value: String = ""
+    property readOnly: Bool = true
+    property enabled: Bool = true
+    event expandedChange(expanded: Bool)
+    event valueChange(value: String)
+    slot default
+    slot anchor
+  }
+
+  provides component Icon {
+    doc: "Material 3 vector or drawable icon with optional tint and size."
+    styles: [modifier]
+    property name: String
+    property tint: String = ""
+    property size: Float = 24.0
+    slot none
+  }
+}
