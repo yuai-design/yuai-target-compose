@@ -8,21 +8,98 @@
     "Form", "List", "Item", "Layer", "Host", "ScrollView"
   ],
   "widgets": [
+    "Scaffold",
     "TopAppBar",
+    "MediumTopAppBar",
+    "LargeTopAppBar",
+    "BottomAppBar",
     "NavigationBar",
+    "NavigationBarItem",
+    "NavigationRail",
+    "NavigationRailItem",
+    "NavigationDrawer",
+    "NavigationDrawerItem",
+    "TabRow",
+    "ScrollableTabRow",
+    "Tab",
+    "SearchBar",
+    "DockedSearchBar",
     "BottomSheet",
+    "BottomSheetScaffold",
+    "AlertDialog",
+    "BasicAlertDialog",
+    "DropdownMenu",
+    "DropdownMenuItem",
+    "ExposedDropdownMenu",
+    "TooltipBox",
+    "SnackbarHost",
+    "Snackbar",
     "FloatingActionButton",
+    "ExtendedFloatingActionButton",
+    "IconButton",
+    "ElevatedButton",
+    "FilledTonalButton",
+    "OutlinedButton",
+    "TextButton",
+    "SegmentedButtonRow",
+    "SegmentedButton",
+    "Chip",
+    "FilterChip",
+    "AssistChip",
+    "InputChip",
+    "SuggestionChip",
+    "TextField",
+    "OutlinedTextField",
+    "Slider",
+    "RangeSlider",
+    "RadioButton",
+    "TriStateCheckbox",
+    "DatePicker",
+    "DateRangePicker",
+    "DatePickerDialog",
+    "TimePicker",
+    "Card",
+    "ElevatedCard",
+    "OutlinedCard",
+    "Surface",
+    "ListItem",
+    "HorizontalDivider",
+    "VerticalDivider",
     "LazyColumn",
+    "LazyRow",
+    "LazyVerticalGrid",
+    "LazyHorizontalGrid",
+    "HorizontalPager",
+    "VerticalPager",
     "SwipeRefresh",
+    "SwipeToDismissBox",
+    "Icon",
+    "Image",
+    "Badge",
+    "BadgedBox",
+    "CircularProgressIndicator",
+    "LinearProgressIndicator",
     "AndroidView"
   ],
   "components": [
     {
+      "name": "Scaffold",
+      "doc": "Material 3 top-level screen layout structure providing slots for top bar, bottom bar, snackbar host, floating action button, and main content.",
+      "properties": [
+        { "name": "containerColor", "ty": "String", "default": "" },
+        { "name": "contentColor", "ty": "String", "default": "" },
+        { "name": "floatingActionButtonPosition", "ty": "String", "default": "end" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["topBar", "bottomBar", "snackbarHost", "floatingActionButton"] }
+    },
+    {
       "name": "TopAppBar",
-      "doc": "Material 3 top app bar with title, navigation icon, and trailing actions.",
+      "doc": "Material 3 top app bar with title, navigation icon, trailing actions, and optional center-aligned layout.",
       "properties": [
         { "name": "title", "ty": "String", "required": true },
-        { "name": "centered", "ty": "Bool", "default": false }
+        { "name": "centered", "ty": "Bool", "default": false },
+        { "name": "scrollBehavior", "ty": "String", "default": "pinned" }
       ],
       "events": [
         { "name": "navClick", "params": [] }
@@ -30,9 +107,430 @@
       "slots": { "default": false, "named": ["navigationIcon", "actions"] }
     },
     {
+      "name": "MediumTopAppBar",
+      "doc": "Material 3 medium top app bar that collapses from two lines to a single line on scroll.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "scrollBehavior", "ty": "String", "default": "exitUntilCollapsed" }
+      ],
+      "events": [
+        { "name": "navClick", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["navigationIcon", "actions"] }
+    },
+    {
+      "name": "LargeTopAppBar",
+      "doc": "Material 3 large top app bar with a prominent collapsible headline for top-level destinations.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "scrollBehavior", "ty": "String", "default": "exitUntilCollapsed" }
+      ],
+      "events": [
+        { "name": "navClick", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["navigationIcon", "actions"] }
+    },
+    {
+      "name": "BottomAppBar",
+      "doc": "Material 3 bottom app bar displaying navigation actions and an optional embedded floating action button.",
+      "properties": [
+        { "name": "tonalElevation", "ty": "Float", "default": 3.0 }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["actions", "floatingActionButton"] }
+    },
+    {
       "name": "NavigationBar",
       "doc": "Material 3 bottom navigation bar for top-level mobile destinations.",
       "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "tonalElevation", "ty": "Float", "default": 3.0 }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "NavigationBarItem",
+      "doc": "Individual destination item inside a Material 3 NavigationBar.",
+      "properties": [
+        { "name": "selected", "ty": "Bool", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "alwaysShowLabel", "ty": "Bool", "default": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon", "label"] }
+    },
+    {
+      "name": "NavigationRail",
+      "doc": "Material 3 vertical navigation rail for tablet, foldable, and large-screen layouts.",
+      "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "NavigationRailItem",
+      "doc": "Individual destination item inside a Material 3 NavigationRail.",
+      "properties": [
+        { "name": "selected", "ty": "Bool", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "alwaysShowLabel", "ty": "Bool", "default": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon", "label"] }
+    },
+    {
+      "name": "NavigationDrawer",
+      "doc": "Material 3 navigation drawer container supporting modal, dismissible, and permanent variants.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "variant", "ty": "String", "default": "modal" },
+        { "name": "gesturesEnabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["drawerContent"] }
+    },
+    {
+      "name": "NavigationDrawerItem",
+      "doc": "Destination row inside a Material 3 NavigationDrawer sheet.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "selected", "ty": "Bool", "default": false },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "badge", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon", "badge"] }
+    },
+    {
+      "name": "TabRow",
+      "doc": "Material 3 fixed-width horizontal tab bar with active selection indicator.",
+      "properties": [
+        { "name": "selectedTabIndex", "ty": "Int", "default": 0 },
+        { "name": "primary", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["indicator", "divider"] }
+    },
+    {
+      "name": "ScrollableTabRow",
+      "doc": "Material 3 horizontally scrollable tab bar for displaying many sibling views.",
+      "properties": [
+        { "name": "selectedTabIndex", "ty": "Int", "default": 0 },
+        { "name": "edgePadding", "ty": "Float", "default": 52.0 },
+        { "name": "primary", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["indicator", "divider"] }
+    },
+    {
+      "name": "Tab",
+      "doc": "Individual tab destination inside a Material 3 TabRow or ScrollableTabRow.",
+      "properties": [
+        { "name": "selected", "ty": "Bool", "required": true },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon", "text"] }
+    },
+    {
+      "name": "SearchBar",
+      "doc": "Material 3 expandable full-screen search bar with query input and results area.",
+      "properties": [
+        { "name": "query", "ty": "String", "default": "" },
+        { "name": "expanded", "ty": "Bool", "default": false },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "queryChange", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "search", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "expandedChange", "params": [{ "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["leadingIcon", "trailingIcon"] }
+    },
+    {
+      "name": "DockedSearchBar",
+      "doc": "Material 3 docked search bar presenting inline dropdown suggestions below the input field.",
+      "properties": [
+        { "name": "query", "ty": "String", "default": "" },
+        { "name": "expanded", "ty": "Bool", "default": false },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "queryChange", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "search", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "expandedChange", "params": [{ "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["leadingIcon", "trailingIcon"] }
+    },
+    {
+      "name": "BottomSheet",
+      "doc": "Material 3 modal bottom sheet (ModalBottomSheet) sliding up from the bottom of the screen.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "dismissible", "ty": "Bool", "default": true },
+        { "name": "skipPartiallyExpanded", "ty": "Bool", "default": false },
+        { "name": "tonalElevation", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["dragHandle"] }
+    },
+    {
+      "name": "BottomSheetScaffold",
+      "doc": "Material 3 scaffold with a persistent standard bottom sheet anchored above main content.",
+      "properties": [
+        { "name": "sheetPeekHeight", "ty": "Float", "default": 56.0 },
+        { "name": "sheetSwipeEnabled", "ty": "Bool", "default": true },
+        { "name": "expanded", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "expandedChange", "params": [{ "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["sheetContent", "sheetDragHandle", "topBar", "snackbarHost"] }
+    },
+    {
+      "name": "AlertDialog",
+      "doc": "Material 3 modal alert dialog with optional icon, title, message, and confirm/dismiss actions.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "confirmText", "ty": "String", "default": "OK" },
+        { "name": "dismissText", "ty": "String", "default": "" },
+        { "name": "dismissOnBackPress", "ty": "Bool", "default": true },
+        { "name": "dismissOnClickOutside", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "confirm", "params": [] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon", "title", "confirmButton", "dismissButton"] }
+    },
+    {
+      "name": "BasicAlertDialog",
+      "doc": "Material 3 unstyled modal dialog container for custom dialog content.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "dismissOnBackPress", "ty": "Bool", "default": true },
+        { "name": "dismissOnClickOutside", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "DropdownMenu",
+      "doc": "Material 3 popup menu anchored to its parent composable.",
+      "properties": [
+        { "name": "expanded", "ty": "Bool", "default": false },
+        { "name": "offsetX", "ty": "Float", "default": 0.0 },
+        { "name": "offsetY", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "DropdownMenuItem",
+      "doc": "Selectable action row inside a Material 3 DropdownMenu.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leadingIcon", "trailingIcon"] }
+    },
+    {
+      "name": "ExposedDropdownMenu",
+      "doc": "Material 3 exposed dropdown menu box pairing an anchor text field with a popup menu.",
+      "properties": [
+        { "name": "expanded", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "readOnly", "ty": "Bool", "default": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "expandedChange", "params": [{ "name": "expanded", "ty": "Bool" }] },
+        { "name": "valueChange", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["anchor"] }
+    },
+    {
+      "name": "TooltipBox",
+      "doc": "Material 3 tooltip wrapper presenting a plain or rich tooltip on long press or hover.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "rich", "ty": "Bool", "default": false },
+        { "name": "persistent", "ty": "Bool", "default": false },
+        { "name": "enableUserInput", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["tooltip", "action"] }
+    },
+    {
+      "name": "SnackbarHost",
+      "doc": "Material 3 host container managing the queue and presentation of transient snackbars.",
+      "properties": [
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "actionLabel", "ty": "String", "default": "" },
+        { "name": "withDismissAction", "ty": "Bool", "default": false },
+        { "name": "duration", "ty": "String", "default": "short" }
+      ],
+      "events": [
+        { "name": "action", "params": [] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Snackbar",
+      "doc": "Material 3 transient feedback banner with message text, optional action, and dismiss button.",
+      "properties": [
+        { "name": "message", "ty": "String", "required": true },
+        { "name": "actionLabel", "ty": "String", "default": "" },
+        { "name": "actionOnNewLine", "ty": "Bool", "default": false },
+        { "name": "withDismissAction", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "action", "params": [] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["action", "dismissAction"] }
+    },
+    {
+      "name": "FloatingActionButton",
+      "doc": "Material 3 primary floating action button supporting small, normal, large, and extended styles.",
+      "properties": [
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "extended", "ty": "Bool", "default": false },
+        { "name": "size", "ty": "String", "default": "normal" }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ExtendedFloatingActionButton",
+      "doc": "Material 3 extended floating action button with icon and collapsible text label.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "expanded", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon", "text"] }
+    },
+    {
+      "name": "IconButton",
+      "doc": "Material 3 icon button supporting standard, filled, filledTonal, outlined, and toggleable modes.",
+      "properties": [
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "contentDescription", "ty": "String", "default": "" },
+        { "name": "variant", "ty": "String", "default": "standard" },
+        { "name": "enabled", "ty": "Bool", "default": true },
+        { "name": "toggleable", "ty": "Bool", "default": false },
+        { "name": "checked", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] },
+        { "name": "checkedChange", "params": [{ "name": "checked", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ElevatedButton",
+      "doc": "Material 3 elevated button with subtle shadow separation over patterned or colored backgrounds.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon"] }
+    },
+    {
+      "name": "FilledTonalButton",
+      "doc": "Material 3 medium-emphasis filled tonal button using secondary container colors.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon"] }
+    },
+    {
+      "name": "OutlinedButton",
+      "doc": "Material 3 medium-emphasis button with an outline stroke and transparent background.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon"] }
+    },
+    {
+      "name": "TextButton",
+      "doc": "Material 3 low-emphasis borderless text action button.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon"] }
+    },
+    {
+      "name": "SegmentedButtonRow",
+      "doc": "Material 3 single-choice or multi-choice segmented button group container.",
+      "properties": [
+        { "name": "multiSelect", "ty": "Bool", "default": false },
         { "name": "selectedIndex", "ty": "Int", "default": 0 }
       ],
       "events": [
@@ -41,24 +539,254 @@
       "slots": { "default": true, "named": [] }
     },
     {
-      "name": "BottomSheet",
-      "doc": "Material 3 modal bottom sheet.",
+      "name": "SegmentedButton",
+      "doc": "Individual option segment inside a Material 3 SegmentedButtonRow.",
       "properties": [
-        { "name": "dismissible", "ty": "Bool", "default": true },
-        { "name": "skipPartiallyExpanded", "ty": "Bool", "default": false }
+        { "name": "selected", "ty": "Bool", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
       ],
       "events": [
-        { "name": "dismiss", "params": [] }
+        { "name": "click", "params": [] },
+        { "name": "checkedChange", "params": [{ "name": "checked", "ty": "Bool" }] }
       ],
-      "slots": { "default": true, "named": ["dragHandle"] }
+      "slots": { "default": true, "named": ["icon"] }
     },
     {
-      "name": "FloatingActionButton",
-      "doc": "Material 3 primary floating action button.",
+      "name": "Chip",
+      "doc": "General-purpose Material 3 compact chip element for tags, attributes, or contextual actions.",
       "properties": [
-        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "selected", "ty": "Bool", "default": false },
+        { "name": "elevated", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leadingIcon", "trailingIcon"] }
+    },
+    {
+      "name": "FilterChip",
+      "doc": "Material 3 selectable filter chip displaying a checkmark when active.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "selected", "ty": "Bool", "required": true },
+        { "name": "elevated", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leadingIcon", "trailingIcon"] }
+    },
+    {
+      "name": "AssistChip",
+      "doc": "Material 3 assist chip representing smart or automated contextual actions.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "elevated", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leadingIcon", "trailingIcon"] }
+    },
+    {
+      "name": "InputChip",
+      "doc": "Material 3 input chip representing user-entered entities with optional avatar and dismiss action.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "selected", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["avatar", "leadingIcon", "trailingIcon"] }
+    },
+    {
+      "name": "SuggestionChip",
+      "doc": "Material 3 suggestion chip offering dynamically generated quick-reply or search suggestions.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "elevated", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "TextField",
+      "doc": "Material 3 filled text input field with floating label, supporting text, prefix/suffix, and validation state.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
         { "name": "label", "ty": "String", "default": "" },
-        { "name": "extended", "ty": "Bool", "default": false }
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "supportingText", "ty": "String", "default": "" },
+        { "name": "prefix", "ty": "String", "default": "" },
+        { "name": "suffix", "ty": "String", "default": "" },
+        { "name": "isError", "ty": "Bool", "default": false },
+        { "name": "singleLine", "ty": "Bool", "default": false },
+        { "name": "maxLines", "ty": "Int", "default": 0 },
+        { "name": "readOnly", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true },
+        { "name": "keyboardType", "ty": "String", "default": "text" },
+        { "name": "imeAction", "ty": "String", "default": "default" }
+      ],
+      "events": [
+        { "name": "valueChange", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "imeAction", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leadingIcon", "trailingIcon", "label", "supportingText"] }
+    },
+    {
+      "name": "OutlinedTextField",
+      "doc": "Material 3 outlined text input field with floating label, supporting text, prefix/suffix, and validation state.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "supportingText", "ty": "String", "default": "" },
+        { "name": "prefix", "ty": "String", "default": "" },
+        { "name": "suffix", "ty": "String", "default": "" },
+        { "name": "isError", "ty": "Bool", "default": false },
+        { "name": "singleLine", "ty": "Bool", "default": false },
+        { "name": "maxLines", "ty": "Int", "default": 0 },
+        { "name": "readOnly", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true },
+        { "name": "keyboardType", "ty": "String", "default": "text" },
+        { "name": "imeAction", "ty": "String", "default": "default" }
+      ],
+      "events": [
+        { "name": "valueChange", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "imeAction", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leadingIcon", "trailingIcon", "label", "supportingText"] }
+    },
+    {
+      "name": "Slider",
+      "doc": "Material 3 continuous or discrete single-value slider.",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "steps", "ty": "Int", "default": 0 },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "valueChange", "params": [{ "name": "value", "ty": "Float" }] },
+        { "name": "valueChangeFinished", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["thumb", "track"] }
+    },
+    {
+      "name": "RangeSlider",
+      "doc": "Material 3 dual-thumb slider for selecting lower and upper values within a range.",
+      "properties": [
+        { "name": "start", "ty": "Float", "default": 0.0 },
+        { "name": "end", "ty": "Float", "default": 1.0 },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "steps", "ty": "Int", "default": 0 },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "valueChange", "params": [{ "name": "start", "ty": "Float" }, { "name": "end", "ty": "Float" }] },
+        { "name": "valueChangeFinished", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["startThumb", "endThumb", "track"] }
+    },
+    {
+      "name": "RadioButton",
+      "doc": "Material 3 radio button for mutually exclusive single-choice selection.",
+      "properties": [
+        { "name": "selected", "ty": "Bool", "required": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "TriStateCheckbox",
+      "doc": "Material 3 three-state checkbox supporting on, off, and indeterminate states.",
+      "properties": [
+        { "name": "state", "ty": "String", "default": "off" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "DatePicker",
+      "doc": "Material 3 calendar and text-input date picker.",
+      "properties": [
+        { "name": "selectedDateMillis", "ty": "Int", "default": 0 },
+        { "name": "displayMode", "ty": "String", "default": "picker" },
+        { "name": "showModeToggle", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dateSelect", "params": [{ "name": "dateMillis", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["title", "headline"] }
+    },
+    {
+      "name": "DateRangePicker",
+      "doc": "Material 3 calendar picker for selecting a start and end date range.",
+      "properties": [
+        { "name": "startDateMillis", "ty": "Int", "default": 0 },
+        { "name": "endDateMillis", "ty": "Int", "default": 0 },
+        { "name": "displayMode", "ty": "String", "default": "picker" },
+        { "name": "showModeToggle", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "rangeSelect", "params": [{ "name": "startDateMillis", "ty": "Int" }, { "name": "endDateMillis", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["title", "headline"] }
+    },
+    {
+      "name": "DatePickerDialog",
+      "doc": "Material 3 modal dialog specifically sized and styled to host a DatePicker or DateRangePicker.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "confirmText", "ty": "String", "default": "OK" },
+        { "name": "dismissText", "ty": "String", "default": "Cancel" }
+      ],
+      "events": [
+        { "name": "confirm", "params": [] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["confirmButton", "dismissButton"] }
+    },
+    {
+      "name": "TimePicker",
+      "doc": "Material 3 clock dial or keyboard time picker.",
+      "properties": [
+        { "name": "hour", "ty": "Int", "default": 0 },
+        { "name": "minute", "ty": "Int", "default": 0 },
+        { "name": "is24Hour", "ty": "Bool", "default": false },
+        { "name": "inputMode", "ty": "String", "default": "dial" }
+      ],
+      "events": [
+        { "name": "timeChange", "params": [{ "name": "hour", "ty": "Int" }, { "name": "minute", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Card",
+      "doc": "Material 3 filled card container grouping related content and actions.",
+      "properties": [
+        { "name": "clickable", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
       ],
       "events": [
         { "name": "click", "params": [] }
@@ -66,15 +794,274 @@
       "slots": { "default": true, "named": [] }
     },
     {
+      "name": "ElevatedCard",
+      "doc": "Material 3 elevated card container with shadow and tonal separation.",
+      "properties": [
+        { "name": "elevation", "ty": "Float", "default": 1.0 },
+        { "name": "clickable", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "OutlinedCard",
+      "doc": "Material 3 outlined card container with a subtle hairline border.",
+      "properties": [
+        { "name": "clickable", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Surface",
+      "doc": "Material 3 foundational surface container providing shape, elevation, border, and content color propagation.",
+      "properties": [
+        { "name": "tonalElevation", "ty": "Float", "default": 0.0 },
+        { "name": "shadowElevation", "ty": "Float", "default": 0.0 },
+        { "name": "clickable", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ListItem",
+      "doc": "Material 3 one-, two-, or three-line list row with headline, overline, supporting text, and leading/trailing slots.",
+      "properties": [
+        { "name": "headline", "ty": "String", "required": true },
+        { "name": "overline", "ty": "String", "default": "" },
+        { "name": "supportingText", "ty": "String", "default": "" },
+        { "name": "trailingSupportingText", "ty": "String", "default": "" },
+        { "name": "tonalElevation", "ty": "Float", "default": 0.0 },
+        { "name": "shadowElevation", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leadingContent", "trailingContent", "overlineContent", "supportingContent"] }
+    },
+    {
+      "name": "HorizontalDivider",
+      "doc": "Material 3 horizontal hairline separator.",
+      "properties": [
+        { "name": "thickness", "ty": "Float", "default": 1.0 },
+        { "name": "color", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "VerticalDivider",
+      "doc": "Material 3 vertical hairline separator.",
+      "properties": [
+        { "name": "thickness", "ty": "Float", "default": 1.0 },
+        { "name": "color", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "LazyColumn",
+      "doc": "Jetpack Compose vertically scrolling lazy list that composes and lays out only visible items.",
+      "properties": [
+        { "name": "reverseLayout", "ty": "Bool", "default": false },
+        { "name": "userScrollEnabled", "ty": "Bool", "default": true },
+        { "name": "contentPadding", "ty": "Float", "default": 0.0 },
+        { "name": "itemSpacing", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [
+        { "name": "scroll", "params": [{ "name": "firstVisibleIndex", "ty": "Int" }, { "name": "scrollOffset", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["stickyHeader"] }
+    },
+    {
+      "name": "LazyRow",
+      "doc": "Jetpack Compose horizontally scrolling lazy list that composes and lays out only visible items.",
+      "properties": [
+        { "name": "reverseLayout", "ty": "Bool", "default": false },
+        { "name": "userScrollEnabled", "ty": "Bool", "default": true },
+        { "name": "contentPadding", "ty": "Float", "default": 0.0 },
+        { "name": "itemSpacing", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [
+        { "name": "scroll", "params": [{ "name": "firstVisibleIndex", "ty": "Int" }, { "name": "scrollOffset", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "LazyVerticalGrid",
+      "doc": "Jetpack Compose vertically scrolling lazy grid with fixed column count or adaptive minimum column width.",
+      "properties": [
+        { "name": "columns", "ty": "Int", "default": 2 },
+        { "name": "minColumnWidth", "ty": "Float", "default": 0.0 },
+        { "name": "reverseLayout", "ty": "Bool", "default": false },
+        { "name": "userScrollEnabled", "ty": "Bool", "default": true },
+        { "name": "horizontalSpacing", "ty": "Float", "default": 8.0 },
+        { "name": "verticalSpacing", "ty": "Float", "default": 8.0 }
+      ],
+      "events": [
+        { "name": "scroll", "params": [{ "name": "firstVisibleIndex", "ty": "Int" }, { "name": "scrollOffset", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "LazyHorizontalGrid",
+      "doc": "Jetpack Compose horizontally scrolling lazy grid with fixed row count or adaptive minimum row height.",
+      "properties": [
+        { "name": "rows", "ty": "Int", "default": 2 },
+        { "name": "minRowHeight", "ty": "Float", "default": 0.0 },
+        { "name": "reverseLayout", "ty": "Bool", "default": false },
+        { "name": "userScrollEnabled", "ty": "Bool", "default": true },
+        { "name": "horizontalSpacing", "ty": "Float", "default": 8.0 },
+        { "name": "verticalSpacing", "ty": "Float", "default": 8.0 }
+      ],
+      "events": [
+        { "name": "scroll", "params": [{ "name": "firstVisibleIndex", "ty": "Int" }, { "name": "scrollOffset", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "HorizontalPager",
+      "doc": "Jetpack Compose foundation horizontally swipeable page carousel.",
+      "properties": [
+        { "name": "pageCount", "ty": "Int", "required": true },
+        { "name": "currentPage", "ty": "Int", "default": 0 },
+        { "name": "beyondViewportPageCount", "ty": "Int", "default": 0 },
+        { "name": "pageSpacing", "ty": "Float", "default": 0.0 },
+        { "name": "userScrollEnabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "pageChange", "params": [{ "name": "page", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "VerticalPager",
+      "doc": "Jetpack Compose foundation vertically swipeable page container.",
+      "properties": [
+        { "name": "pageCount", "ty": "Int", "required": true },
+        { "name": "currentPage", "ty": "Int", "default": 0 },
+        { "name": "beyondViewportPageCount", "ty": "Int", "default": 0 },
+        { "name": "pageSpacing", "ty": "Float", "default": 0.0 },
+        { "name": "userScrollEnabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "pageChange", "params": [{ "name": "page", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
       "name": "SwipeRefresh",
-      "doc": "Pull-to-refresh container wrapping scrollable content.",
+      "doc": "Material 3 pull-to-refresh container (PullToRefreshBox) wrapping scrollable content.",
       "properties": [
         { "name": "refreshing", "ty": "Bool", "default": false }
       ],
       "events": [
         { "name": "refresh", "params": [] }
       ],
+      "slots": { "default": true, "named": ["indicator"] }
+    },
+    {
+      "name": "SwipeToDismissBox",
+      "doc": "Material 3 swipe-to-dismiss container revealing background actions when dragged along the horizontal axis.",
+      "properties": [
+        { "name": "enableDismissFromStartToEnd", "ty": "Bool", "default": true },
+        { "name": "enableDismissFromEndToStart", "ty": "Bool", "default": true },
+        { "name": "gesturesEnabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [{ "name": "direction", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["backgroundContent"] }
+    },
+    {
+      "name": "Icon",
+      "doc": "Material 3 vector or drawable icon with optional tint and accessibility content description.",
+      "properties": [
+        { "name": "name", "ty": "String", "required": true },
+        { "name": "contentDescription", "ty": "String", "default": "" },
+        { "name": "tint", "ty": "String", "default": "" },
+        { "name": "size", "ty": "Float", "default": 24.0 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Image",
+      "doc": "Jetpack Compose image composable rendering bitmap, drawable resource, or URI assets with content scaling.",
+      "properties": [
+        { "name": "src", "ty": "String", "required": true },
+        { "name": "contentDescription", "ty": "String", "default": "" },
+        { "name": "contentScale", "ty": "String", "default": "fit" },
+        { "name": "alpha", "ty": "Float", "default": 1.0 }
+      ],
+      "events": [
+        { "name": "load", "params": [] },
+        { "name": "error", "params": [{ "name": "message", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["placeholder", "error"] }
+    },
+    {
+      "name": "Badge",
+      "doc": "Material 3 compact notification badge displaying a dot or short count/status label.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "containerColor", "ty": "String", "default": "" },
+        { "name": "contentColor", "ty": "String", "default": "" }
+      ],
+      "events": [],
       "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "BadgedBox",
+      "doc": "Material 3 anchor container positioning a Badge over the corner of an icon or element.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": true, "named": ["badge"] }
+    },
+    {
+      "name": "CircularProgressIndicator",
+      "doc": "Material 3 circular progress indicator supporting determinate (0.0..1.0) and indeterminate (< 0.0) modes.",
+      "properties": [
+        { "name": "progress", "ty": "Float", "default": -1.0 },
+        { "name": "strokeWidth", "ty": "Float", "default": 4.0 },
+        { "name": "color", "ty": "String", "default": "" },
+        { "name": "trackColor", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "LinearProgressIndicator",
+      "doc": "Material 3 linear horizontal progress bar supporting determinate (0.0..1.0) and indeterminate (< 0.0) modes.",
+      "properties": [
+        { "name": "progress", "ty": "Float", "default": -1.0 },
+        { "name": "color", "ty": "String", "default": "" },
+        { "name": "trackColor", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "AndroidView",
+      "doc": "Jetpack Compose interoperability host embedding a classic Android View hierarchy (e.g. WebView, MapView, SurfaceView).",
+      "properties": [
+        { "name": "viewType", "ty": "String", "required": true },
+        { "name": "props", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "ready", "params": [] },
+        { "name": "message", "params": [{ "name": "payload", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
     }
   ],
   "styles": [
