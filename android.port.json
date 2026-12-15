@@ -1,0 +1,34 @@
+{
+  "name": "android",
+  "form": "mobile",
+  "capabilities": ["touch", "safe_area", "rich_layout", "material_you", "haptics", "ime"],
+  "primitives": [
+    "Box", "Column", "Row", "Spacer", "Heading", "Text", "Span", "Code",
+    "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
+    "Form", "List", "Item", "Layer", "Host", "ScrollView"
+  ],
+  "widgets": [
+    "TopAppBar",
+    "NavigationBar",
+    "BottomSheet",
+    "FloatingActionButton",
+    "LazyColumn",
+    "SwipeRefresh",
+    "AndroidView"
+  ],
+  "styles": [
+    "padding", "margin", "gap", "border", "corner-radius", "border-radius",
+    "color", "background", "font-family", "font-weight", "font-size", "line-height",
+    "text-align", "text-decoration", "white-space", "text-overflow",
+    "display", "flex-direction", "flex-grow", "flex-shrink",
+    "align-items", "justify-content", "overflow", "width", "height",
+    "min-width", "min-height", "max-width", "max-height",
+    "opacity", "elevation", "safe-area-inset", "z-index"
+  ],
+  "events": [
+    "click", "long-press", "input", "change", "submit", "focus", "blur", "refresh"
+  ],
+  "normalizes": {
+    "border-radius": "corner-radius"
+  }
+}
