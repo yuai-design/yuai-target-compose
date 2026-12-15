@@ -16,6 +16,67 @@
     "SwipeRefresh",
     "AndroidView"
   ],
+  "components": [
+    {
+      "name": "TopAppBar",
+      "doc": "Material 3 top app bar with title, navigation icon, and trailing actions.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "centered", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "navClick", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["navigationIcon", "actions"] }
+    },
+    {
+      "name": "NavigationBar",
+      "doc": "Material 3 bottom navigation bar for top-level mobile destinations.",
+      "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "BottomSheet",
+      "doc": "Material 3 modal bottom sheet.",
+      "properties": [
+        { "name": "dismissible", "ty": "Bool", "default": true },
+        { "name": "skipPartiallyExpanded", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["dragHandle"] }
+    },
+    {
+      "name": "FloatingActionButton",
+      "doc": "Material 3 primary floating action button.",
+      "properties": [
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "extended", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "SwipeRefresh",
+      "doc": "Pull-to-refresh container wrapping scrollable content.",
+      "properties": [
+        { "name": "refreshing", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "refresh", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    }
+  ],
   "styles": [
     "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
     "padding-horizontal", "padding-vertical", "padding-start", "padding-end",
