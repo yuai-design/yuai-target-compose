@@ -11,9 +11,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -29,15 +34,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import design.yuai.source.TreeSnapshot
 import design.yuai.source.YuaiHost
 import design.yuai.source.YuaiNode
@@ -112,25 +127,60 @@ private fun YuaiNodeView(
         }
 
         "Text", "p", "Span", "span", "Code", "code" -> {
-            val isStrike = style["text-decoration"] == "line-through"
+            val decTokens = style["text-decoration"]?.lowercase()?.split(Regex("\\s+")) ?: emptyList()
+            val textDec = when {
+                "underline" in decTokens && "line-through" in decTokens ->
+                    TextDecoration.combine(listOf(TextDecoration.Underline, TextDecoration.LineThrough))
+                "underline" in decTokens -> TextDecoration.Underline
+                "line-through" in decTokens -> TextDecoration.LineThrough
+                else -> TextDecoration.None
+            }
             val fontWeight = when (style["font-weight"]?.lowercase()) {
-                "bold", "700", "800" -> FontWeight.Bold
-                "600", "semibold" -> FontWeight.SemiBold
+                "100", "thin" -> FontWeight.Thin
+                "200", "extralight" -> FontWeight.ExtraLight
+                "300", "light" -> FontWeight.Light
                 "500", "medium" -> FontWeight.Medium
+                "600", "semibold" -> FontWeight.SemiBold
+                "700", "bold" -> FontWeight.Bold
+                "800", "extrabold" -> FontWeight.ExtraBold
+                "900", "black" -> FontWeight.Black
                 else -> FontWeight.Normal
             }
-            val fontFamily = if (tag == "Code" || tag == "code" || style["font-family"] == "mono") {
-                FontFamily.Monospace
-            } else {
-                FontFamily.Default
+            val fontStyle = if (style["font-style"]?.lowercase() == "italic") FontStyle.Italic else FontStyle.Normal
+            val fontFamily = when {
+                tag == "Code" || tag == "code" || style["font-family"] in listOf("mono", "monospace") -> FontFamily.Monospace
+                style["font-family"] == "serif" -> FontFamily.Serif
+                style["font-family"] == "sans-serif" -> FontFamily.SansSerif
+                else -> FontFamily.Default
             }
+            val textAlign = when (style["text-align"]?.lowercase()) {
+                "center" -> TextAlign.Center
+                "right", "end" -> TextAlign.End
+                "justify" -> TextAlign.Justify
+                "left", "start" -> TextAlign.Start
+                else -> null
+            }
+            val overflow = when (style["text-overflow"]?.lowercase()) {
+                "ellipsis" -> TextOverflow.Ellipsis
+                "visible" -> TextOverflow.Visible
+                else -> TextOverflow.Clip
+            }
+            val noWrap = style["white-space"]?.lowercase() == "nowrap"
+            val maxLines = style["max-lines"]?.toIntOrNull() ?: if (noWrap) 1 else Int.MAX_VALUE
             Text(
                 text = node.inlineText(),
                 color = parseColor(style["color"]) ?: MaterialTheme.colorScheme.onSurface,
                 fontSize = parseSp(style["font-size"]) ?: MaterialTheme.typography.bodyMedium.fontSize,
                 fontWeight = fontWeight,
+                fontStyle = fontStyle,
                 fontFamily = fontFamily,
-                textDecoration = if (isStrike) TextDecoration.LineThrough else TextDecoration.None,
+                lineHeight = parseSp(style["line-height"]) ?: MaterialTheme.typography.bodyMedium.lineHeight,
+                letterSpacing = parseSp(style["letter-spacing"]) ?: MaterialTheme.typography.bodyMedium.letterSpacing,
+                textAlign = textAlign,
+                textDecoration = textDec,
+                overflow = overflow,
+                softWrap = !noWrap,
+                maxLines = maxLines,
                 modifier = baseModifier,
             )
         }
@@ -272,29 +322,96 @@ private fun applyYuaiStyles(
     attrs: Map<String, String>,
 ): Modifier {
     var mod = initial
-    val radius = parseDp(style["corner-radius"] ?: style["border-radius"])
-    val shape = RoundedCornerShape(radius ?: 0.dp)
-
-    if (radius != null) {
-        mod = mod.clip(shape)
+    val shape = when (style["shape"]?.lowercase()) {
+        "circle", "pill", "capsule" -> CircleShape
+        "rectangle", "none" -> RectangleShape
+        else -> {
+            val rawRadius = style["corner-radius"] ?: style["border-radius"]
+            if (rawRadius == "50%" || rawRadius == "9999px") CircleShape
+            else RoundedCornerShape(parseDp(rawRadius) ?: 0.dp)
+        }
     }
-    parseColor(style["background"])?.let { bg ->
+
+    style["z-index"]?.toFloatOrNull()?.let { mod = mod.zIndex(it) }
+    val ox = parseDp(style["offset-x"] ?: style["left"])
+    val oy = parseDp(style["offset-y"] ?: style["top"])
+    if (ox != null || oy != null) {
+        mod = mod.offset(x = ox ?: 0.dp, y = oy ?: 0.dp)
+    }
+    if (style["safe-area-inset"] != null || style["safe-area"] != null) {
+        mod = mod.safeDrawingPadding()
+    }
+    if (style["ime-padding"] != null) {
+        mod = mod.imePadding()
+    }
+
+    // Outer margin
+    val mBase = parseDp(style["margin"])
+    val mTop = parseDp(style["margin-top"] ?: style["margin-vertical"]) ?: mBase
+    val mBottom = parseDp(style["margin-bottom"] ?: style["margin-vertical"]) ?: mBase
+    val mStart = parseDp(style["margin-start"] ?: style["margin-left"] ?: style["margin-horizontal"]) ?: mBase
+    val mEnd = parseDp(style["margin-end"] ?: style["margin-right"] ?: style["margin-horizontal"]) ?: mBase
+    if (mTop != null || mBottom != null || mStart != null || mEnd != null) {
+        mod = mod.padding(
+            start = mStart ?: 0.dp,
+            top = mTop ?: 0.dp,
+            end = mEnd ?: 0.dp,
+            bottom = mBottom ?: 0.dp,
+        )
+    }
+
+    style["scale"]?.toFloatOrNull()?.let { mod = mod.scale(it) }
+    (style["rotation"] ?: style["rotate"])?.removeSuffix("deg")?.toFloatOrNull()?.let { mod = mod.rotate(it) }
+    style["opacity"]?.toFloatOrNull()?.let { mod = mod.alpha(it.coerceIn(0f, 1f)) }
+
+    if (style["width"] == "100%") mod = mod.fillMaxWidth() else parseDp(style["width"])?.let { mod = mod.width(it) }
+    parseDp(style["height"])?.let { mod = mod.height(it) }
+    val minW = parseDp(style["min-width"])
+    val maxW = parseDp(style["max-width"])
+    if (minW != null || maxW != null) mod = mod.widthIn(min = minW ?: 0.dp, max = maxW ?: androidx.compose.ui.unit.Dp.Unspecified)
+    val minH = parseDp(style["min-height"])
+    val maxH = parseDp(style["max-height"])
+    if (minH != null || maxH != null) mod = mod.heightIn(min = minH ?: 0.dp, max = maxH ?: androidx.compose.ui.unit.Dp.Unspecified)
+
+    parseDp(style["shadow-elevation"] ?: style["elevation"])?.let { elev ->
+        if (elev > 0.dp) mod = mod.shadow(elev, shape)
+    }
+
+    if (style["corner-radius"] != null || style["border-radius"] != null || style["shape"] != null) {
+        mod = mod.clip(shape)
+    } else if (style["overflow"] == "hidden") {
+        mod = mod.clipToBounds()
+    }
+
+    parseColor(style["background"] ?: style["background-color"])?.let { bg ->
         mod = mod.background(bg, shape)
     }
-    if (style["border"] != null) {
-        mod = mod.border(1.dp, Color(0x3394A3B8), shape)
+
+    val rawBorder = style["border"]?.trim()
+    val hasBorder = (rawBorder != null && rawBorder != "none" && rawBorder != "0") ||
+        style["border-width"] != null || style["border-color"] != null
+    if (hasBorder) {
+        val tokens = rawBorder?.split(Regex("\\s+")) ?: emptyList()
+        val bw = parseDp(style["border-width"]) ?: tokens.firstNotNullOfOrNull { parseDp(it) } ?: 1.dp
+        val bc = parseColor(style["border-color"])
+            ?: tokens.firstNotNullOfOrNull { parseColor(it) }
+            ?: Color(0x3394A3B8)
+        mod = mod.border(bw, bc, shape)
     }
-    parseDp(style["padding"])?.let { p ->
-        mod = mod.padding(p)
-    }
-    parseDp(style["width"])?.let { w ->
-        mod = mod.width(w)
-    }
-    parseDp(style["height"])?.let { h ->
-        mod = mod.height(h)
-    }
-    style["opacity"]?.toFloatOrNull()?.let { a ->
-        mod = mod.alpha(a)
+
+    // Inner padding
+    val pBase = parseDp(style["padding"])
+    val pTop = parseDp(style["padding-top"] ?: style["padding-vertical"]) ?: pBase
+    val pBottom = parseDp(style["padding-bottom"] ?: style["padding-vertical"]) ?: pBase
+    val pStart = parseDp(style["padding-start"] ?: style["padding-left"] ?: style["padding-horizontal"]) ?: pBase
+    val pEnd = parseDp(style["padding-end"] ?: style["padding-right"] ?: style["padding-horizontal"]) ?: pBase
+    if (pTop != null || pBottom != null || pStart != null || pEnd != null) {
+        mod = mod.padding(
+            start = pStart ?: 0.dp,
+            top = pTop ?: 0.dp,
+            end = pEnd ?: 0.dp,
+            bottom = pBottom ?: 0.dp,
+        )
     }
 
     val a11yLabel = attrs["a11y-label"]

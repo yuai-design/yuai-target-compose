@@ -17,18 +17,33 @@
     "AndroidView"
   ],
   "styles": [
-    "padding", "margin", "gap", "border", "corner-radius", "border-radius",
-    "color", "background", "font-family", "font-weight", "font-size", "line-height",
-    "text-align", "text-decoration", "white-space", "text-overflow",
-    "display", "flex-direction", "flex-grow", "flex-shrink",
-    "align-items", "justify-content", "overflow", "width", "height",
-    "min-width", "min-height", "max-width", "max-height",
-    "opacity", "elevation", "safe-area-inset", "z-index"
+    "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
+    "padding-horizontal", "padding-vertical", "padding-start", "padding-end",
+    "margin", "margin-top", "margin-right", "margin-bottom", "margin-left",
+    "margin-horizontal", "margin-vertical", "margin-start", "margin-end",
+    "width", "height", "min-width", "min-height", "max-width", "max-height",
+    "aspect-ratio",
+    "border", "border-width", "border-color",
+    "corner-radius", "border-radius", "shape",
+
+    "display", "flex-direction", "flex-wrap", "flex-grow", "weight", "flex-shrink",
+    "align-items", "align-self", "justify-content",
+    "gap", "row-gap", "column-gap",
+    "overflow", "overflow-x", "overflow-y",
+    "z-index", "offset-x", "offset-y", "top", "left",
+
+    "color", "font-family", "font-size", "font-weight", "font-style",
+    "line-height", "letter-spacing", "text-align", "text-decoration",
+    "text-overflow", "max-lines", "white-space",
+
+    "background", "background-color", "opacity",
+    "elevation", "tonal-elevation", "shadow-elevation",
+    "tint", "blur", "scale", "rotation", "rotate",
+    "safe-area-inset", "safe-area", "ime-padding",
+    "haptic", "ripple"
   ],
   "events": [
     "click", "long-press", "input", "change", "submit", "focus", "blur", "refresh"
   ],
-  "normalizes": {
-    "border-radius": "corner-radius"
-  }
+  "normalizes": {}
 }
