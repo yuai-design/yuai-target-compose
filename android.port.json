@@ -95,6 +95,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -170,7 +183,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -295,6 +307,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -370,7 +395,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -508,6 +532,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -583,7 +620,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -721,6 +757,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -796,7 +845,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -947,6 +995,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -1022,7 +1083,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -1173,6 +1233,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -1248,7 +1321,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -1347,6 +1419,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -1393,7 +1478,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -1564,6 +1648,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -1656,7 +1753,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -1833,6 +1929,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -1925,7 +2034,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -2115,6 +2223,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -2205,7 +2326,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -2395,6 +2515,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -2485,7 +2618,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -2675,6 +2807,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -2765,7 +2910,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -2934,6 +3078,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -3019,7 +3176,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -3188,6 +3344,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -3273,7 +3442,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -3437,6 +3605,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -3492,7 +3673,6 @@
           "italic"
         ],
         "font-weight": "FontWeight",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -3707,6 +3887,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -3787,7 +3980,6 @@
           "italic"
         ],
         "font-weight": "FontWeight",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -3980,6 +4172,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -4060,7 +4265,6 @@
           "italic"
         ],
         "font-weight": "FontWeight",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -4175,6 +4379,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -4221,7 +4438,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -4358,6 +4574,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -4414,7 +4643,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -4568,6 +4796,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -4641,7 +4882,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -4738,6 +4978,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -4797,7 +5050,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -4959,6 +5211,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -5034,7 +5299,6 @@
           "wrap-reverse"
         ],
         "gap": "Length",
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "justify-content": "Arrangement",
@@ -5198,6 +5462,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -5257,7 +5534,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -5445,6 +5721,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -5504,7 +5793,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -5619,6 +5907,19 @@
               }
             ]
           }
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "none"
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -5688,7 +5989,6 @@
           "kind": "number",
           "min": 0.0
         },
-        "haptic": "HapticKind",
         "height": "Length",
         "ime-padding": "any",
         "left": "Length",
@@ -5789,6 +6089,13 @@
           "required": false,
           "default": true,
           "doc": null
+        },
+        {
+          "name": "haptic",
+          "ty": "String",
+          "required": false,
+          "default": "none",
+          "doc": null
         }
       ],
       "global_events": [
@@ -5869,14 +6176,6 @@
           "bold",
           "extrabold",
           "black"
-        ],
-        "HapticKind": [
-          "long-press",
-          "text-handle-move",
-          "confirm",
-          "reject",
-          "click",
-          "none"
         ],
         "Length": {
           "kind": "dimension",
@@ -5967,7 +6266,6 @@
             "kind": "number",
             "min": 0.0
           },
-          "haptic": "HapticKind",
           "height": "Length",
           "ime-padding": "any",
           "left": "Length",

@@ -10,6 +10,7 @@ port android {
   global property testTag: String = null
   global property contentDescription: String = null
   global property enabled: Bool = true
+  global property haptic: String = "none"
 
   global event click()
   global event longPress()
@@ -27,7 +28,6 @@ port android {
   style_type Arrangement = start | end | center | space-between | space-around | space-evenly | top | bottom
   style_type Alignment = start | center | end | top | bottom | stretch | center-vertically | center-horizontally
   style_type Overflow = visible | hidden | scroll | clip
-  style_type HapticKind = long-press | text-handle-move | confirm | reject | click | none
   style_type RippleKind = bounded | unbounded | none
 
   // Universal Compose Modifier sizing, spacing, insets, transforms, and interaction styles
@@ -77,7 +77,6 @@ port android {
     safe-area-inset: any;
     safe-area: any;
     ime-padding: any;
-    haptic: HapticKind;
     ripple: RippleKind;
   }
 
