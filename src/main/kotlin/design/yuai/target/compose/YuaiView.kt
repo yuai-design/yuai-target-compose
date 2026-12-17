@@ -86,7 +86,6 @@ fun YuaiRootView(
     val snapshot by rememberYuaiSnapshot(host)
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         snapshot.nodes.forEach { node ->
             key(node.id) {
@@ -128,12 +127,14 @@ private fun YuaiNodeView(
 
     when (tag) {
         "Heading", "h1", "h2", "h3" -> {
+            val fontSize = parseSp(style["font-size"])
+            val fontWeight = parseFontWeight(style["font-weight"])
+            val color = parseColor(style["color"]) ?: Color.Unspecified
             Text(
                 text = node.inlineText(),
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = parseColor(style["color"]) ?: MaterialTheme.colorScheme.onSurface,
-                ),
+                color = color,
+                fontSize = fontSize ?: androidx.compose.ui.unit.TextUnit.Unspecified,
+                fontWeight = fontWeight,
                 modifier = baseModifier.semantics { heading() },
             )
         }
@@ -220,13 +221,15 @@ private fun YuaiNodeView(
                     null
                 },
                 singleLine = true,
-                modifier = baseModifier.fillMaxWidth(),
+                modifier = baseModifier,
             )
         }
 
         "Textarea", "textarea" -> {
             val value = attrs["value"] ?: ""
             val placeholder = attrs["placeholder"] ?: ""
+            val minLines = attrs["min-lines"]?.toIntOrNull() ?: 1
+            val maxLines = attrs["max-lines"]?.toIntOrNull() ?: Int.MAX_VALUE
             OutlinedTextField(
                 value = value,
                 onValueChange = { host.input(node.id, it) },
@@ -235,9 +238,9 @@ private fun YuaiNodeView(
                 } else {
                     null
                 },
-                minLines = 3,
-                maxLines = 6,
-                modifier = baseModifier.fillMaxWidth(),
+                minLines = minLines,
+                maxLines = maxLines,
+                modifier = baseModifier,
             )
         }
 
@@ -271,8 +274,9 @@ private fun YuaiNodeView(
         }
 
         "ScrollView" -> {
+            val gap = parseDp(style["gap"])
             Column(
-                verticalArrangement = Arrangement.spacedBy(parseDp(style["gap"]) ?: 8.dp),
+                verticalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Top,
                 modifier = baseModifier.verticalScroll(rememberScrollState()),
             ) {
                 node.children.forEach { child ->
@@ -287,33 +291,24 @@ private fun YuaiNodeView(
             HorizontalDivider(modifier = baseModifier)
         }
 
-        "material3::TopAppBar" -> {
-            Surface(
-                tonalElevation = 3.dp,
-                modifier = baseModifier.fillMaxWidth(),
+        "TopAppBar", "material3::TopAppBar" -> {
+            val gap = parseDp(style["gap"])
+            Row(
+                modifier = baseModifier,
+                horizontalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = attrs["title"] ?: node.inlineText(),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        node.children.forEach { child ->
-                            key(child.id) {
-                                YuaiNodeView(host, snapshot, child, widgets)
-                            }
-                        }
+                attrs["title"]?.let { Text(text = it) }
+                node.children.forEach { child ->
+                    key(child.id) {
+                        YuaiNodeView(host, snapshot, child, widgets)
                     }
                 }
             }
         }
 
-        "material3::FilterChip" -> {
-            val selected = attrs["selected"] == "true" || attrs["data-selected"] == "true"
+        "FilterChip", "material3::FilterChip" -> {
+            val selected = attrs["selected"] == "true"
             FilterChip(
                 selected = selected,
                 onClick = { host.click(node.id) },
@@ -322,11 +317,11 @@ private fun YuaiNodeView(
             )
         }
 
-        "material3::Card" -> {
-            ElevatedCard(modifier = baseModifier.fillMaxWidth()) {
+        "Card", "material3::Card" -> {
+            val gap = parseDp(style["gap"])
+            ElevatedCard(modifier = baseModifier) {
                 Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(parseDp(style["gap"]) ?: 6.dp),
+                    verticalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Top,
                 ) {
                     node.children.forEach { child ->
                         key(child.id) {
@@ -337,7 +332,7 @@ private fun YuaiNodeView(
             }
         }
 
-        "material3::FloatingActionButton" -> {
+        "FloatingActionButton", "material3::FloatingActionButton" -> {
             FloatingActionButton(
                 onClick = { host.click(node.id) },
                 modifier = baseModifier,
@@ -365,13 +360,13 @@ private fun YuaiNodeView(
         }
 
         "Spacer" -> {
-            Spacer(modifier = baseModifier.width(8.dp).height(8.dp))
+            Spacer(modifier = baseModifier)
         }
 
         "Row" -> {
-            val gap = parseDp(style["gap"]) ?: 8.dp
+            val gap = parseDp(style["gap"])
             Row(
-                horizontalArrangement = Arrangement.spacedBy(gap),
+                horizontalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = baseModifier,
             ) {
@@ -384,21 +379,15 @@ private fun YuaiNodeView(
         }
 
         "Item", "li" -> {
-            Surface(
-                shape = RoundedCornerShape(parseDp(style["corner-radius"] ?: style["border-radius"]) ?: 10.dp),
-                tonalElevation = parseDp(style["elevation"]) ?: 1.dp,
-                border = if (style["border"] != null) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
-                modifier = baseModifier.fillMaxWidth(),
+            val gap = parseDp(style["gap"])
+            Row(
+                modifier = baseModifier,
+                horizontalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Start,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    node.children.forEach { child ->
-                        key(child.id) {
-                            YuaiNodeView(host, snapshot, child, widgets)
-                        }
+                node.children.forEach { child ->
+                    key(child.id) {
+                        YuaiNodeView(host, snapshot, child, widgets)
                     }
                 }
             }
@@ -407,12 +396,8 @@ private fun YuaiNodeView(
         "Layer" -> {
             val x = parseDp(attrs["x"]) ?: 0.dp
             val y = parseDp(attrs["y"]) ?: 0.dp
-            Surface(
-                shadowElevation = 8.dp,
-                shape = RoundedCornerShape(12.dp),
-                modifier = baseModifier.offset(x = x, y = y),
-            ) {
-                Column(modifier = Modifier.padding(12.dp)) {
+            Box(modifier = baseModifier.offset(x = x, y = y)) {
+                Column {
                     node.children.forEach { child ->
                         key(child.id) {
                             YuaiNodeView(host, snapshot, child, widgets)
@@ -423,8 +408,9 @@ private fun YuaiNodeView(
         }
 
         "Box" -> {
+            val gap = parseDp(style["gap"])
             Box(modifier = baseModifier) {
-                Column(verticalArrangement = Arrangement.spacedBy(parseDp(style["gap"]) ?: 6.dp)) {
+                Column(verticalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Top) {
                     node.children.forEach { child ->
                         key(child.id) {
                             YuaiNodeView(host, snapshot, child, widgets)
@@ -435,9 +421,9 @@ private fun YuaiNodeView(
         }
 
         else -> {
-            val gap = parseDp(style["gap"]) ?: 8.dp
+            val gap = parseDp(style["gap"])
             Column(
-                verticalArrangement = Arrangement.spacedBy(gap),
+                verticalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Top,
                 modifier = baseModifier,
             ) {
                 node.children.forEach { child ->
@@ -529,8 +515,9 @@ private fun applyYuaiStyles(
         val bw = parseDp(style["border-width"]) ?: tokens.firstNotNullOfOrNull { parseDp(it) } ?: 1.dp
         val bc = parseColor(style["border-color"])
             ?: tokens.firstNotNullOfOrNull { parseColor(it) }
-            ?: Color(0x3394A3B8)
-        mod = mod.border(bw, bc, shape)
+        if (bc != null) {
+            mod = mod.border(bw, bc, shape)
+        }
     }
 
     // Inner padding
@@ -562,4 +549,17 @@ private fun applyYuaiStyles(
         }
     }
     return mod
+}
+
+private fun parseFontWeight(raw: String?): FontWeight? = when (raw?.lowercase()) {
+    "100", "thin" -> FontWeight.Thin
+    "200", "extralight" -> FontWeight.ExtraLight
+    "300", "light" -> FontWeight.Light
+    "400", "normal", "regular" -> FontWeight.Normal
+    "500", "medium" -> FontWeight.Medium
+    "600", "semibold" -> FontWeight.SemiBold
+    "700", "bold" -> FontWeight.Bold
+    "800", "extrabold" -> FontWeight.ExtraBold
+    "900", "black" -> FontWeight.Black
+    else -> null
 }
