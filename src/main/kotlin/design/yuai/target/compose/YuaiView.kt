@@ -20,9 +20,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -30,6 +39,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -210,6 +222,128 @@ private fun YuaiNodeView(
                 singleLine = true,
                 modifier = baseModifier.fillMaxWidth(),
             )
+        }
+
+        "Textarea", "textarea" -> {
+            val value = attrs["value"] ?: ""
+            val placeholder = attrs["placeholder"] ?: ""
+            OutlinedTextField(
+                value = value,
+                onValueChange = { host.input(node.id, it) },
+                placeholder = if (placeholder.isNotEmpty()) {
+                    { Text(placeholder) }
+                } else {
+                    null
+                },
+                minLines = 3,
+                maxLines = 6,
+                modifier = baseModifier.fillMaxWidth(),
+            )
+        }
+
+        "Select", "select" -> {
+            val options = node.children
+                .filter { it.tag == "Option" || it.tag == "option" }
+                .map { opt ->
+                    val label = opt.inlineText()
+                    val v = opt.attrs["value"] ?: label
+                    v to label
+                }
+            val currentVal = attrs["value"] ?: options.firstOrNull()?.first ?: ""
+            val currentLabel = options.firstOrNull { it.first == currentVal }?.second ?: currentVal
+            var expanded by remember(node.id) { mutableStateOf(false) }
+            Box(modifier = baseModifier) {
+                OutlinedButton(onClick = { expanded = true }) {
+                    Text(currentLabel)
+                }
+                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                    options.forEach { (optVal, optLabel) ->
+                        DropdownMenuItem(
+                            text = { Text(optLabel) },
+                            onClick = {
+                                expanded = false
+                                host.change(node.id, optVal)
+                            },
+                        )
+                    }
+                }
+            }
+        }
+
+        "ScrollView" -> {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(parseDp(style["gap"]) ?: 8.dp),
+                modifier = baseModifier.verticalScroll(rememberScrollState()),
+            ) {
+                node.children.forEach { child ->
+                    key(child.id) {
+                        YuaiNodeView(host, snapshot, child, widgets)
+                    }
+                }
+            }
+        }
+
+        "Divider", "hr" -> {
+            HorizontalDivider(modifier = baseModifier)
+        }
+
+        "material3::TopAppBar" -> {
+            Surface(
+                tonalElevation = 3.dp,
+                modifier = baseModifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = attrs["title"] ?: node.inlineText(),
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        node.children.forEach { child ->
+                            key(child.id) {
+                                YuaiNodeView(host, snapshot, child, widgets)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        "material3::FilterChip" -> {
+            val selected = attrs["selected"] == "true" || attrs["data-selected"] == "true"
+            FilterChip(
+                selected = selected,
+                onClick = { host.click(node.id) },
+                label = { Text(attrs["label"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "material3::Card" -> {
+            ElevatedCard(modifier = baseModifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(parseDp(style["gap"]) ?: 6.dp),
+                ) {
+                    node.children.forEach { child ->
+                        key(child.id) {
+                            YuaiNodeView(host, snapshot, child, widgets)
+                        }
+                    }
+                }
+            }
+        }
+
+        "material3::FloatingActionButton" -> {
+            FloatingActionButton(
+                onClick = { host.click(node.id) },
+                modifier = baseModifier,
+            ) {
+                Text(attrs["label"] ?: node.inlineText())
+            }
         }
 
         "Checkbox" -> {

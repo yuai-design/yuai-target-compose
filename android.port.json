@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 13,
   "entry": "std::Box",
   "targets": [],
   "requires": {
@@ -3550,6 +3550,7 @@
           "line-through"
         ],
         "text-overflow": "TextOverflow",
+        "text-style": "string",
         "top": "Length",
         "weight": {
           "kind": "number",
@@ -3846,6 +3847,7 @@
           "line-through"
         ],
         "text-overflow": "TextOverflow",
+        "text-style": "string",
         "tint": "color",
         "tonal-elevation": "Length",
         "top": "Length",
@@ -4118,6 +4120,7 @@
           "line-through"
         ],
         "text-overflow": "TextOverflow",
+        "text-style": "string",
         "tint": "color",
         "tonal-elevation": "Length",
         "top": "Length",
@@ -6055,6 +6058,7 @@
             "line-through"
           ],
           "text-overflow": "TextOverflow",
+          "text-style": "string",
           "white-space": [
             "normal",
             "nowrap"

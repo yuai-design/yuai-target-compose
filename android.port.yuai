@@ -123,6 +123,7 @@ port android {
     text-overflow: TextOverflow;
     max-lines: number(1..);
     white-space: normal | nowrap;
+    text-style: string;
   }
 
   // --- Layout Composables (androidx.compose.foundation.layout) ---
