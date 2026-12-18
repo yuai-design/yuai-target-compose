@@ -139,7 +139,7 @@ private fun YuaiNodeView(
             )
         }
 
-        "Text", "p", "Span", "span", "Code", "code" -> {
+        "Text", "BasicText", "p", "Span", "span", "Code", "code" -> {
             val decTokens = style["text-decoration"]?.lowercase()?.split(Regex("\\s+")) ?: emptyList()
             val textDec = when {
                 "underline" in decTokens && "line-through" in decTokens ->
@@ -198,18 +198,28 @@ private fun YuaiNodeView(
             )
         }
 
-        "Button", "button" -> {
+        "Button", "button", "FilledTonalButton", "OutlinedButton", "ElevatedButton", "TextButton" -> {
             val enabled = attrs["disabled"] == null || attrs["disabled"] == "false"
-            Button(
-                onClick = { host.click(node.id) },
-                enabled = enabled,
-                modifier = baseModifier,
-            ) {
-                Text(text = node.inlineText())
+            if (tag == "OutlinedButton") {
+                OutlinedButton(
+                    onClick = { host.click(node.id) },
+                    enabled = enabled,
+                    modifier = baseModifier,
+                ) {
+                    Text(text = node.inlineText())
+                }
+            } else {
+                Button(
+                    onClick = { host.click(node.id) },
+                    enabled = enabled,
+                    modifier = baseModifier,
+                ) {
+                    Text(text = node.inlineText())
+                }
             }
         }
 
-        "Input", "input" -> {
+        "Input", "input", "BasicTextField", "BasicSecureTextField", "TextField", "OutlinedTextField" -> {
             val value = attrs["value"] ?: ""
             val placeholder = attrs["placeholder"] ?: ""
             OutlinedTextField(
@@ -287,8 +297,43 @@ private fun YuaiNodeView(
             }
         }
 
-        "Divider", "hr" -> {
+        "Divider", "HorizontalDivider", "hr" -> {
             HorizontalDivider(modifier = baseModifier)
+        }
+
+        "Surface" -> {
+            Surface(modifier = baseModifier) {
+                Column {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "Column", "LazyColumn", "FlowColumn", "Scaffold", "ListItem" -> {
+            val gap = parseDp(style["gap"])
+            Column(
+                verticalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Top,
+                modifier = baseModifier,
+            ) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "LazyRow", "FlowRow", "NavigationBar" -> {
+            val gap = parseDp(style["gap"])
+            Row(
+                horizontalArrangement = if (gap != null) Arrangement.spacedBy(gap) else Arrangement.Start,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = baseModifier,
+            ) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
         }
 
         "TopAppBar", "material3::TopAppBar" -> {
@@ -317,7 +362,7 @@ private fun YuaiNodeView(
             )
         }
 
-        "Card", "material3::Card" -> {
+        "Card", "ElevatedCard", "OutlinedCard", "material3::Card" -> {
             val gap = parseDp(style["gap"])
             ElevatedCard(modifier = baseModifier) {
                 Column(
