@@ -4,6 +4,7 @@
 
 port android {
   form: mobile
+  default_version: 26
   capabilities: [touch, safe_area, rich_layout, material_you, haptics, ime]
   protocols: [a11y, focus]
 

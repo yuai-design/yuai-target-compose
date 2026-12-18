@@ -6056,6 +6056,7 @@
       "for_target": null,
       "compatible_targets": [],
       "form": "mobile",
+      "default_version": "26",
       "capabilities": [
         "touch",
         "safe_area",
@@ -6074,50 +6075,98 @@
           "ty": "String",
           "required": false,
           "default": null,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "contentDescription",
           "ty": "String",
           "required": false,
           "default": null,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "enabled",
           "ty": "Bool",
           "required": false,
           "default": true,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "haptic",
           "ty": "String",
           "required": false,
           "default": "none",
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         }
       ],
       "global_events": [
         {
           "name": "click",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "longPress",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "focus",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "blur",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         }
       ],
       "style_types": {
@@ -6363,6 +6412,9 @@
           ]
         }
       },
+      "style_group_availability": {},
+      "style_availability": {},
+      "variant_availability": {},
       "primitives": [],
       "widgets": [
         "AndroidView",
@@ -6401,14 +6453,26 @@
               "ty": "String",
               "required": false,
               "default": "topStart",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "propagateMinConstraints",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -6422,7 +6486,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "BoxWithConstraints",
@@ -6433,14 +6504,26 @@
               "ty": "String",
               "required": false,
               "default": "topStart",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "propagateMinConstraints",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -6454,7 +6537,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Column",
@@ -6465,21 +6555,39 @@
               "ty": "String",
               "required": false,
               "default": "top",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalAlignment",
               "ty": "String",
               "required": false,
               "default": "start",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -6493,7 +6601,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Row",
@@ -6504,21 +6619,39 @@
               "ty": "String",
               "required": false,
               "default": "start",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalAlignment",
               "ty": "String",
               "required": false,
               "default": "top",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -6532,7 +6665,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "FlowRow",
@@ -6543,28 +6683,52 @@
               "ty": "String",
               "required": false,
               "default": "start",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalArrangement",
               "ty": "String",
               "required": false,
               "default": "top",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxItemsInEachRow",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxLines",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -6578,7 +6742,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "FlowColumn",
@@ -6589,28 +6760,52 @@
               "ty": "String",
               "required": false,
               "default": "top",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalArrangement",
               "ty": "String",
               "required": false,
               "default": "start",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxItemsInEachColumn",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxLines",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -6624,7 +6819,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Spacer",
@@ -6639,7 +6841,14 @@
             "modifier"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyColumn",
@@ -6650,42 +6859,78 @@
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "userScrollEnabled",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalArrangement",
               "ty": "String",
               "required": false,
               "default": "top",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalAlignment",
               "ty": "String",
               "required": false,
               "default": "start",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentPadding",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "itemSpacing",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -6703,7 +6948,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -6718,7 +6969,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyRow",
@@ -6729,42 +6987,78 @@
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "userScrollEnabled",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalArrangement",
               "ty": "String",
               "required": false,
               "default": "start",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalAlignment",
               "ty": "String",
               "required": false,
               "default": "top",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentPadding",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "itemSpacing",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -6782,7 +7076,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -6797,7 +7097,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyVerticalGrid",
@@ -6808,49 +7115,91 @@
               "ty": "Int",
               "required": false,
               "default": 2,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minColumnWidth",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "reverseLayout",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "userScrollEnabled",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentPadding",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -6868,7 +7217,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -6881,7 +7236,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyHorizontalGrid",
@@ -6892,49 +7254,91 @@
               "ty": "Int",
               "required": false,
               "default": 2,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minRowHeight",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "reverseLayout",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "userScrollEnabled",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentPadding",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -6952,7 +7356,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -6965,7 +7375,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyVerticalStaggeredGrid",
@@ -6976,49 +7393,91 @@
               "ty": "Int",
               "required": false,
               "default": 2,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minColumnWidth",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "reverseLayout",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "userScrollEnabled",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentPadding",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalItemSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -7036,7 +7495,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7049,7 +7514,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "HorizontalPager",
@@ -7060,42 +7532,78 @@
               "ty": "Int",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "currentPage",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "beyondViewportPageCount",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "pageSpacing",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "userScrollEnabled",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "reverseLayout",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -7108,7 +7616,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7121,7 +7635,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "VerticalPager",
@@ -7132,42 +7653,78 @@
               "ty": "Int",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "currentPage",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "beyondViewportPageCount",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "pageSpacing",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "userScrollEnabled",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "reverseLayout",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -7180,7 +7737,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7193,7 +7756,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "BasicText",
@@ -7204,35 +7774,65 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "softWrap",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "overflow",
               "ty": "String",
               "required": false,
               "default": "clip",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxLines",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minLines",
               "ty": "Int",
               "required": false,
               "default": 1,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -7245,7 +7845,14 @@
             "typography"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "BasicTextField",
@@ -7256,56 +7863,104 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "readOnly",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "singleLine",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxLines",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minLines",
               "ty": "Int",
               "required": false,
               "default": 1,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "keyboardType",
               "ty": "String",
               "required": false,
               "default": "text",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "imeAction",
               "ty": "String",
               "required": false,
               "default": "default",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "cursorColor",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -7318,12 +7973,24 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "imeAction",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7338,7 +8005,14 @@
             "typography"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "BasicSecureTextField",
@@ -7349,42 +8023,78 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "textObfuscationMode",
               "ty": "String",
               "required": false,
               "default": "revealLastTyped",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "textObfuscationCharacter",
               "ty": "String",
               "required": false,
               "default": "•",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "readOnly",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "keyboardType",
               "ty": "String",
               "required": false,
               "default": "password",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "imeAction",
               "ty": "String",
               "required": false,
               "default": "done",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -7397,12 +8107,24 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "imeAction",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7417,7 +8139,14 @@
             "typography"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "SelectionContainer",
@@ -7432,7 +8161,14 @@
             "modifier"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Image",
@@ -7443,28 +8179,52 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alignment",
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentScale",
               "ty": "String",
               "required": false,
               "default": "fit",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alpha",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -7479,7 +8239,14 @@
           "styles": {
             "content-scale": "ContentScale"
           },
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "AsyncImage",
@@ -7490,42 +8257,78 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alignment",
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentScale",
               "ty": "String",
               "required": false,
               "default": "fit",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alpha",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "crossfade",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "load",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "error",
@@ -7536,7 +8339,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7553,7 +8362,14 @@
           "styles": {
             "content-scale": "ContentScale"
           },
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Canvas",
@@ -7563,7 +8379,13 @@
             {
               "name": "draw",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7575,7 +8397,14 @@
             "surface"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Surface",
@@ -7586,42 +8415,78 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentColor",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "tonalElevation",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "shadowElevation",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "clickable",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "click",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7634,7 +8499,14 @@
             "layout"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Dialog",
@@ -7645,42 +8517,78 @@
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "dismissOnBackPress",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "dismissOnClickOutside",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "usePlatformDefaultWidth",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "decorFitsSystemWindows",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "dismissRequest",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7692,7 +8600,14 @@
             "surface"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Popup",
@@ -7703,56 +8618,104 @@
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alignment",
               "ty": "String",
               "required": false,
               "default": "topStart",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "offsetX",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "offsetY",
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "focusable",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "dismissOnBackPress",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "dismissOnClickOutside",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "dismissRequest",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7764,7 +8727,14 @@
             "surface"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "AndroidView",
@@ -7775,21 +8745,39 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "props",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "ready",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "message",
@@ -7800,7 +8788,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -7812,7 +8806,14 @@
             "surface"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         }
       ],
       "enums": [],
