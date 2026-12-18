@@ -1,11 +1,15 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package design.yuai.target.compose
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,24 +22,90 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.VerticalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.Button
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumTopAppBar
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PermanentDrawerSheet
+import androidx.compose.material3.PermanentNavigationDrawer
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.SearchBar
+import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.TriStateCheckbox
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberDateRangePickerState
+import androidx.compose.material3.rememberTimePickerState
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -57,6 +127,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -64,6 +135,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.Popup
 import androidx.compose.ui.zIndex
 import design.yuai.source.TreeSnapshot
 import design.yuai.source.YuaiHost
@@ -395,12 +469,723 @@ private fun YuaiNodeView(
             )
         }
 
-        "Toggle" -> {
+        "Toggle", "Switch", "material3::Switch" -> {
             val checked = attrs["checked"] == "true" || attrs["checked"] == ""
             Switch(
                 checked = checked,
-                onCheckedChange = { host.change(node.id, it) },
+                onCheckedChange = {
+                    host.change(node.id, it)
+                    host.sendUserEvent(node.id, "checkedChange", it)
+                },
                 modifier = baseModifier,
+            )
+        }
+
+        "BoxWithConstraints", "android::BoxWithConstraints" -> {
+            BoxWithConstraints(modifier = baseModifier) {
+                Column {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "LazyVerticalGrid", "android::LazyVerticalGrid" -> {
+            val minColW = parseDp(attrs["minColumnWidth"])
+            val cells = if (minColW != null && minColW > 0.dp) {
+                GridCells.Adaptive(minColW)
+            } else {
+                GridCells.Fixed((attrs["columns"]?.toIntOrNull() ?: 2).coerceAtLeast(1))
+            }
+            val hGap = parseDp(attrs["horizontalSpacing"] ?: style["column-gap"] ?: style["gap"])
+            val vGap = parseDp(attrs["verticalSpacing"] ?: style["row-gap"] ?: style["gap"])
+            LazyVerticalGrid(
+                columns = cells,
+                horizontalArrangement = if (hGap != null) Arrangement.spacedBy(hGap) else Arrangement.Start,
+                verticalArrangement = if (vGap != null) Arrangement.spacedBy(vGap) else Arrangement.Top,
+                reverseLayout = attrs["reverseLayout"] == "true",
+                userScrollEnabled = attrs["userScrollEnabled"] != "false",
+                modifier = baseModifier,
+            ) {
+                items(node.children, key = { it.id }) { child ->
+                    YuaiNodeView(host, snapshot, child, widgets)
+                }
+            }
+        }
+
+        "LazyHorizontalGrid", "android::LazyHorizontalGrid" -> {
+            val minRowH = parseDp(attrs["minRowHeight"])
+            val cells = if (minRowH != null && minRowH > 0.dp) {
+                GridCells.Adaptive(minRowH)
+            } else {
+                GridCells.Fixed((attrs["rows"]?.toIntOrNull() ?: 2).coerceAtLeast(1))
+            }
+            val hGap = parseDp(attrs["horizontalSpacing"] ?: style["column-gap"] ?: style["gap"])
+            val vGap = parseDp(attrs["verticalSpacing"] ?: style["row-gap"] ?: style["gap"])
+            LazyHorizontalGrid(
+                rows = cells,
+                horizontalArrangement = if (hGap != null) Arrangement.spacedBy(hGap) else Arrangement.Start,
+                verticalArrangement = if (vGap != null) Arrangement.spacedBy(vGap) else Arrangement.Top,
+                reverseLayout = attrs["reverseLayout"] == "true",
+                userScrollEnabled = attrs["userScrollEnabled"] != "false",
+                modifier = baseModifier,
+            ) {
+                items(node.children, key = { it.id }) { child ->
+                    YuaiNodeView(host, snapshot, child, widgets)
+                }
+            }
+        }
+
+        "LazyVerticalStaggeredGrid", "android::LazyVerticalStaggeredGrid" -> {
+            val minColW = parseDp(attrs["minColumnWidth"])
+            val cells = if (minColW != null && minColW > 0.dp) {
+                StaggeredGridCells.Adaptive(minColW)
+            } else {
+                StaggeredGridCells.Fixed((attrs["columns"]?.toIntOrNull() ?: 2).coerceAtLeast(1))
+            }
+            val hGap = parseDp(attrs["horizontalSpacing"] ?: style["column-gap"] ?: style["gap"])
+            val vGap = parseDp(attrs["verticalItemSpacing"] ?: style["row-gap"] ?: style["gap"]) ?: 0.dp
+            LazyVerticalStaggeredGrid(
+                columns = cells,
+                verticalItemSpacing = vGap,
+                horizontalArrangement = if (hGap != null) Arrangement.spacedBy(hGap) else Arrangement.Start,
+                reverseLayout = attrs["reverseLayout"] == "true",
+                userScrollEnabled = attrs["userScrollEnabled"] != "false",
+                modifier = baseModifier,
+            ) {
+                items(node.children, key = { it.id }) { child ->
+                    YuaiNodeView(host, snapshot, child, widgets)
+                }
+            }
+        }
+
+        "HorizontalPager", "android::HorizontalPager" -> {
+            val count = (attrs["pageCount"]?.toIntOrNull() ?: node.children.size).coerceAtLeast(0)
+            val initial = (attrs["currentPage"]?.toIntOrNull() ?: 0).coerceIn(0, (count - 1).coerceAtLeast(0))
+            val pagerState = rememberPagerState(initialPage = initial) { count }
+            HorizontalPager(
+                state = pagerState,
+                beyondViewportPageCount = attrs["beyondViewportPageCount"]?.toIntOrNull() ?: 0,
+                pageSpacing = parseDp(attrs["pageSpacing"]) ?: 0.dp,
+                userScrollEnabled = attrs["userScrollEnabled"] != "false",
+                reverseLayout = attrs["reverseLayout"] == "true",
+                modifier = baseModifier,
+            ) { page ->
+                node.children.getOrNull(page)?.let { child ->
+                    YuaiNodeView(host, snapshot, child, widgets)
+                }
+            }
+        }
+
+        "VerticalPager", "android::VerticalPager" -> {
+            val count = (attrs["pageCount"]?.toIntOrNull() ?: node.children.size).coerceAtLeast(0)
+            val initial = (attrs["currentPage"]?.toIntOrNull() ?: 0).coerceIn(0, (count - 1).coerceAtLeast(0))
+            val pagerState = rememberPagerState(initialPage = initial) { count }
+            VerticalPager(
+                state = pagerState,
+                beyondViewportPageCount = attrs["beyondViewportPageCount"]?.toIntOrNull() ?: 0,
+                pageSpacing = parseDp(attrs["pageSpacing"]) ?: 0.dp,
+                userScrollEnabled = attrs["userScrollEnabled"] != "false",
+                reverseLayout = attrs["reverseLayout"] == "true",
+                modifier = baseModifier,
+            ) { page ->
+                node.children.getOrNull(page)?.let { child ->
+                    YuaiNodeView(host, snapshot, child, widgets)
+                }
+            }
+        }
+
+        "SelectionContainer", "android::SelectionContainer" -> {
+            SelectionContainer(modifier = baseModifier) {
+                Column {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "Image", "android::Image" -> {
+            val desc = attrs["contentDescription"] ?: attrs["src"] ?: ""
+            Box(modifier = baseModifier.semantics { contentDescription = desc }) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "AsyncImage", "android::AsyncImage" -> {
+            val desc = attrs["contentDescription"] ?: attrs["model"] ?: ""
+            Box(modifier = baseModifier.semantics { contentDescription = desc }) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "Canvas", "android::Canvas" -> {
+            Canvas(modifier = baseModifier) {}
+        }
+
+        "Dialog", "android::Dialog" -> {
+            if (attrs["open"] != "false") {
+                Dialog(onDismissRequest = { host.sendUserEvent(node.id, "dismissRequest", null) }) {
+                    Column(modifier = baseModifier) {
+                        node.children.forEach { child ->
+                            key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                        }
+                    }
+                }
+            }
+        }
+
+        "Popup", "android::Popup" -> {
+            if (attrs["open"] != "false") {
+                Popup(onDismissRequest = { host.sendUserEvent(node.id, "dismissRequest", null) }) {
+                    Column(modifier = baseModifier) {
+                        node.children.forEach { child ->
+                            key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                        }
+                    }
+                }
+            }
+        }
+
+        "AndroidView", "android::AndroidView" -> {
+            AndroidView(
+                factory = { context -> android.view.View(context) },
+                modifier = baseModifier,
+            )
+        }
+
+        "CenterAlignedTopAppBar", "material3::CenterAlignedTopAppBar" -> {
+            CenterAlignedTopAppBar(
+                title = { Text(attrs["title"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "MediumTopAppBar", "material3::MediumTopAppBar" -> {
+            MediumTopAppBar(
+                title = { Text(attrs["title"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "LargeTopAppBar", "material3::LargeTopAppBar" -> {
+            LargeTopAppBar(
+                title = { Text(attrs["title"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "BottomAppBar", "material3::BottomAppBar" -> {
+            BottomAppBar(modifier = baseModifier) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "NavigationBarItem", "material3::NavigationBarItem" -> {
+            val selected = attrs["selected"] == "true"
+            val labelText = attrs["label"]
+            Row(modifier = baseModifier) {
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { host.click(node.id) },
+                    icon = { Text(attrs["icon"] ?: "") },
+                    label = if (labelText != null) { { Text(labelText) } } else null,
+                    alwaysShowLabel = attrs["alwaysShowLabel"] != "false",
+                )
+            }
+        }
+
+        "NavigationRail", "material3::NavigationRail" -> {
+            NavigationRail(modifier = baseModifier) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "NavigationRailItem", "material3::NavigationRailItem" -> {
+            val selected = attrs["selected"] == "true"
+            val labelText = attrs["label"]
+            NavigationRailItem(
+                selected = selected,
+                onClick = { host.click(node.id) },
+                icon = { Text(attrs["icon"] ?: "") },
+                label = if (labelText != null) { { Text(labelText) } } else null,
+                alwaysShowLabel = attrs["alwaysShowLabel"] != "false",
+                modifier = baseModifier,
+            )
+        }
+
+        "ModalNavigationDrawer", "material3::ModalNavigationDrawer" -> {
+            val drawerNodes = node.children.filter { it.attrs["slot"] == "drawerContent" }
+            val contentNodes = node.children.filter { it.attrs["slot"] != "drawerContent" }
+            ModalNavigationDrawer(
+                drawerContent = {
+                    ModalDrawerSheet {
+                        drawerNodes.forEach { child ->
+                            key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                        }
+                    }
+                },
+                gesturesEnabled = attrs["gesturesEnabled"] != "false",
+                modifier = baseModifier,
+            ) {
+                Column {
+                    contentNodes.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "PermanentNavigationDrawer", "material3::PermanentNavigationDrawer" -> {
+            val drawerNodes = node.children.filter { it.attrs["slot"] == "drawerContent" }
+            val contentNodes = node.children.filter { it.attrs["slot"] != "drawerContent" }
+            PermanentNavigationDrawer(
+                drawerContent = {
+                    PermanentDrawerSheet {
+                        drawerNodes.forEach { child ->
+                            key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                        }
+                    }
+                },
+                modifier = baseModifier,
+            ) {
+                Column {
+                    contentNodes.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "ModalBottomSheet", "material3::ModalBottomSheet" -> {
+            if (attrs["open"] != "false") {
+                ModalBottomSheet(
+                    onDismissRequest = { host.sendUserEvent(node.id, "dismissRequest", null) },
+                    modifier = baseModifier,
+                ) {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "BottomSheetScaffold", "material3::BottomSheetScaffold" -> {
+            val sheetNodes = node.children.filter { it.attrs["slot"] == "sheetContent" }
+            val bodyNodes = node.children.filter { it.attrs["slot"] != "sheetContent" }
+            BottomSheetScaffold(
+                sheetContent = {
+                    sheetNodes.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                },
+                sheetSwipeEnabled = attrs["sheetSwipeEnabled"] != "false",
+                modifier = baseModifier,
+            ) {
+                Column {
+                    bodyNodes.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "ExtendedFloatingActionButton", "material3::ExtendedFloatingActionButton" -> {
+            ExtendedFloatingActionButton(
+                onClick = { host.click(node.id) },
+                expanded = attrs["expanded"] != "false",
+                icon = { Text(attrs["icon"] ?: "") },
+                text = { Text(attrs["text"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "IconButton", "material3::IconButton" -> {
+            val enabled = attrs["disabled"] == null || attrs["disabled"] == "false"
+            IconButton(
+                onClick = { host.click(node.id) },
+                enabled = enabled,
+                modifier = baseModifier,
+            ) {
+                if (node.children.isEmpty()) {
+                    Text(attrs["icon"] ?: "")
+                } else {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "SegmentedButton", "material3::SegmentedButton" -> {
+            val selected = attrs["selected"] == "true"
+            SingleChoiceSegmentedButtonRow(modifier = baseModifier) {
+                SegmentedButton(
+                    selected = selected,
+                    onClick = {
+                        host.click(node.id)
+                        host.sendUserEvent(node.id, "checkedChange", !selected)
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 1),
+                ) {
+                    Text(attrs["label"] ?: node.inlineText())
+                }
+            }
+        }
+
+        "TriStateCheckbox", "material3::TriStateCheckbox" -> {
+            val state = when (attrs["state"]?.lowercase()) {
+                "on", "true" -> ToggleableState.On
+                "indeterminate" -> ToggleableState.Indeterminate
+                else -> ToggleableState.Off
+            }
+            TriStateCheckbox(
+                state = state,
+                onClick = { host.click(node.id) },
+                modifier = baseModifier,
+            )
+        }
+
+        "RadioButton", "material3::RadioButton" -> {
+            RadioButton(
+                selected = attrs["selected"] == "true",
+                onClick = { host.click(node.id) },
+                modifier = baseModifier,
+            )
+        }
+
+        "Slider", "material3::Slider" -> {
+            val minVal = attrs["min"]?.toFloatOrNull() ?: 0f
+            val maxVal = (attrs["max"]?.toFloatOrNull() ?: 1f).coerceAtLeast(minVal + 0.001f)
+            val current = (attrs["value"]?.toFloatOrNull() ?: minVal).coerceIn(minVal, maxVal)
+            val steps = (attrs["steps"]?.toIntOrNull() ?: 0).coerceAtLeast(0)
+            Slider(
+                value = current,
+                onValueChange = { host.sendUserEvent(node.id, "valueChange", it) },
+                onValueChangeFinished = { host.sendUserEvent(node.id, "valueChangeFinished", current) },
+                valueRange = minVal..maxVal,
+                steps = steps,
+                modifier = baseModifier,
+            )
+        }
+
+        "RangeSlider", "material3::RangeSlider" -> {
+            val minVal = attrs["min"]?.toFloatOrNull() ?: 0f
+            val maxVal = (attrs["max"]?.toFloatOrNull() ?: 1f).coerceAtLeast(minVal + 0.001f)
+            val startVal = (attrs["start"]?.toFloatOrNull() ?: minVal).coerceIn(minVal, maxVal)
+            val endVal = (attrs["end"]?.toFloatOrNull() ?: maxVal).coerceIn(startVal, maxVal)
+            val steps = (attrs["steps"]?.toIntOrNull() ?: 0).coerceAtLeast(0)
+            RangeSlider(
+                value = startVal..endVal,
+                onValueChange = { range ->
+                    host.sendUserEvent(node.id, "valueChange", "${range.start},${range.endInclusive}")
+                },
+                onValueChangeFinished = {
+                    host.sendUserEvent(node.id, "valueChangeFinished", "$startVal,$endVal")
+                },
+                valueRange = minVal..maxVal,
+                steps = steps,
+                modifier = baseModifier,
+            )
+        }
+
+        "AssistChip", "material3::AssistChip" -> {
+            AssistChip(
+                onClick = { host.click(node.id) },
+                label = { Text(attrs["label"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "InputChip", "material3::InputChip" -> {
+            InputChip(
+                selected = attrs["selected"] == "true",
+                onClick = { host.click(node.id) },
+                label = { Text(attrs["label"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "SuggestionChip", "material3::SuggestionChip" -> {
+            SuggestionChip(
+                onClick = { host.click(node.id) },
+                label = { Text(attrs["label"] ?: node.inlineText()) },
+                modifier = baseModifier,
+            )
+        }
+
+        "Badge", "material3::Badge" -> {
+            val badgeText = attrs["text"] ?: node.inlineText()
+            Badge(modifier = baseModifier) {
+                if (badgeText.isNotEmpty()) {
+                    Text(badgeText)
+                }
+            }
+        }
+
+        "BadgedBox", "material3::BadgedBox" -> {
+            val badgeNodes = node.children.filter { it.attrs["slot"] == "badge" }
+            val contentNodes = node.children.filter { it.attrs["slot"] != "badge" }
+            BadgedBox(
+                badge = {
+                    badgeNodes.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                },
+                modifier = baseModifier,
+            ) {
+                contentNodes.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "VerticalDivider", "material3::VerticalDivider" -> {
+            VerticalDivider(modifier = baseModifier)
+        }
+
+        "AlertDialog", "material3::AlertDialog" -> {
+            if (attrs["open"] != "false") {
+                AlertDialog(
+                    onDismissRequest = { host.sendUserEvent(node.id, "dismissRequest", null) },
+                    confirmButton = {
+                        TextButton(onClick = { host.sendUserEvent(node.id, "confirm", null) }) {
+                            Text(attrs["confirmText"] ?: "OK")
+                        }
+                    },
+                    dismissButton = attrs["dismissText"]?.let { dismissLabel ->
+                        {
+                            TextButton(onClick = { host.sendUserEvent(node.id, "dismissRequest", null) }) {
+                                Text(dismissLabel)
+                            }
+                        }
+                    },
+                    title = attrs["title"]?.let { { Text(it) } },
+                    text = attrs["text"]?.let { { Text(it) } },
+                    modifier = baseModifier,
+                )
+            }
+        }
+
+        "BasicAlertDialog", "material3::BasicAlertDialog" -> {
+            if (attrs["open"] != "false") {
+                BasicAlertDialog(
+                    onDismissRequest = { host.sendUserEvent(node.id, "dismissRequest", null) },
+                    modifier = baseModifier,
+                ) {
+                    Column {
+                        node.children.forEach { child ->
+                            key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                        }
+                    }
+                }
+            }
+        }
+
+        "DatePicker", "material3::DatePicker" -> {
+            val state = rememberDatePickerState(
+                initialSelectedDateMillis = attrs["selectedDateMillis"]?.toLongOrNull(),
+            )
+            DatePicker(
+                state = state,
+                showModeToggle = attrs["showModeToggle"] != "false",
+                modifier = baseModifier,
+            )
+        }
+
+        "DateRangePicker", "material3::DateRangePicker" -> {
+            val state = rememberDateRangePickerState(
+                initialSelectedStartDateMillis = attrs["startDateMillis"]?.toLongOrNull(),
+                initialSelectedEndDateMillis = attrs["endDateMillis"]?.toLongOrNull(),
+            )
+            DateRangePicker(
+                state = state,
+                showModeToggle = attrs["showModeToggle"] != "false",
+                modifier = baseModifier,
+            )
+        }
+
+        "TimePicker", "material3::TimePicker" -> {
+            val state = rememberTimePickerState(
+                initialHour = attrs["hour"]?.toIntOrNull() ?: 0,
+                initialMinute = attrs["minute"]?.toIntOrNull() ?: 0,
+                is24Hour = attrs["is24Hour"] == "true",
+            )
+            TimePicker(state = state, modifier = baseModifier)
+        }
+
+        "SearchBar", "material3::SearchBar" -> {
+            val query = attrs["query"] ?: ""
+            val expanded = attrs["expanded"] == "true"
+            val placeholder = attrs["placeholder"] ?: ""
+            SearchBar(
+                inputField = {
+                    SearchBarDefaults.InputField(
+                        query = query,
+                        onQueryChange = { host.sendUserEvent(node.id, "queryChange", it) },
+                        onSearch = { host.sendUserEvent(node.id, "search", it) },
+                        expanded = expanded,
+                        onExpandedChange = { host.sendUserEvent(node.id, "expandedChange", it) },
+                        placeholder = if (placeholder.isNotEmpty()) { { Text(placeholder) } } else null,
+                    )
+                },
+                expanded = expanded,
+                onExpandedChange = { host.sendUserEvent(node.id, "expandedChange", it) },
+                modifier = baseModifier,
+            ) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "TabRow", "material3::TabRow" -> {
+            val selectedIdx = (attrs["selectedTabIndex"]?.toIntOrNull() ?: 0).coerceAtLeast(0)
+            TabRow(selectedTabIndex = selectedIdx, modifier = baseModifier) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "ScrollableTabRow", "material3::ScrollableTabRow" -> {
+            val selectedIdx = (attrs["selectedTabIndex"]?.toIntOrNull() ?: 0).coerceAtLeast(0)
+            ScrollableTabRow(selectedTabIndex = selectedIdx, modifier = baseModifier) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "PrimaryTabRow", "material3::PrimaryTabRow" -> {
+            val selectedIdx = (attrs["selectedTabIndex"]?.toIntOrNull() ?: 0).coerceAtLeast(0)
+            PrimaryTabRow(selectedTabIndex = selectedIdx, modifier = baseModifier) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "Tab", "material3::Tab" -> {
+            val label = attrs["text"] ?: node.inlineText()
+            Tab(
+                selected = attrs["selected"] == "true",
+                onClick = { host.click(node.id) },
+                text = if (label.isNotEmpty()) { { Text(label) } } else null,
+                modifier = baseModifier,
+            )
+        }
+
+        "Snackbar", "material3::Snackbar" -> {
+            Snackbar(modifier = baseModifier) {
+                Text(attrs["message"] ?: node.inlineText())
+            }
+        }
+
+        "SnackbarHost", "material3::SnackbarHost" -> {
+            val hostState = remember(node.id) { SnackbarHostState() }
+            SnackbarHost(hostState = hostState, modifier = baseModifier)
+        }
+
+        "CircularProgressIndicator", "material3::CircularProgressIndicator" -> {
+            val p = attrs["progress"]?.toFloatOrNull()
+            if (p != null) {
+                CircularProgressIndicator(progress = { p.coerceIn(0f, 1f) }, modifier = baseModifier)
+            } else {
+                CircularProgressIndicator(modifier = baseModifier)
+            }
+        }
+
+        "LinearProgressIndicator", "material3::LinearProgressIndicator" -> {
+            val p = attrs["progress"]?.toFloatOrNull()
+            if (p != null) {
+                LinearProgressIndicator(progress = { p.coerceIn(0f, 1f) }, modifier = baseModifier)
+            } else {
+                LinearProgressIndicator(modifier = baseModifier)
+            }
+        }
+
+        "PullToRefreshBox", "material3::PullToRefreshBox" -> {
+            PullToRefreshBox(
+                isRefreshing = attrs["isRefreshing"] == "true",
+                onRefresh = { host.sendUserEvent(node.id, "refresh", null) },
+                modifier = baseModifier,
+            ) {
+                Column {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "DropdownMenu", "material3::DropdownMenu" -> {
+            DropdownMenu(
+                expanded = attrs["expanded"] == "true",
+                onDismissRequest = { host.sendUserEvent(node.id, "dismissRequest", null) },
+                modifier = baseModifier,
+            ) {
+                node.children.forEach { child ->
+                    key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                }
+            }
+        }
+
+        "DropdownMenuItem", "material3::DropdownMenuItem" -> {
+            DropdownMenuItem(
+                text = { Text(attrs["text"] ?: node.inlineText()) },
+                onClick = { host.click(node.id) },
+                modifier = baseModifier,
+            )
+        }
+
+        "TooltipBox", "material3::TooltipBox" -> {
+            TooltipBox(
+                positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                tooltip = { PlainTooltip { Text(attrs["text"] ?: "") } },
+                state = rememberTooltipState(),
+                modifier = baseModifier,
+            ) {
+                Column {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "ExposedDropdownMenuBox", "material3::ExposedDropdownMenuBox" -> {
+            ExposedDropdownMenuBox(
+                expanded = attrs["expanded"] == "true",
+                onExpandedChange = { host.sendUserEvent(node.id, "expandedChange", it) },
+                modifier = baseModifier,
+            ) {
+                Column {
+                    node.children.forEach { child ->
+                        key(child.id) { YuaiNodeView(host, snapshot, child, widgets) }
+                    }
+                }
+            }
+        }
+
+        "Icon", "material3::Icon" -> {
+            val iconName = attrs["name"] ?: ""
+            val tint = parseColor(attrs["tint"] ?: style["color"]) ?: Color.Unspecified
+            Text(
+                text = iconName,
+                color = tint,
+                modifier = baseModifier.semantics {
+                    contentDescription = attrs["contentDescription"] ?: iconName
+                },
             )
         }
 
