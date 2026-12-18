@@ -420,7 +420,7 @@ port android {
   }
 }
 
-module std {
+module generic {
   component Box {
     fun render {
       <android::Box>
